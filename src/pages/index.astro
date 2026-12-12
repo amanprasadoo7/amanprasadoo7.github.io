@@ -1,11 +1,82 @@
 ---
-import Welcome from '../components/Welcome.astro';
+import { getCollection } from 'astro:content';
 import Layout from '../layouts/Layout.astro';
 
-// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
-// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
+const posts = (await getCollection('blog', ({ data }) => !data.draft)).sort(
+  (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
+);
+
+function estimateReadTime(body?: string): number {
+  if (!body) return 1;
+  const words = body.trim().split(/\s+/).length;
+  return Math.max(1, Math.ceil(words / 220));
+}
 ---
 
-<Layout>
-	<Welcome />
+<Layout
+  title="Aman Prasad — Engineering Blog"
+  description="Technical case studies and notes on AI agents, MCP, distributed systems, and web architecture."
+>
+  <section class="mx-auto max-w-3xl px-6 pt-14 pb-10">
+    <p class="text-sm font-medium uppercase tracking-wider text-blue-600">
+      Engineering &amp; Systems
+    </p>
+    <h1 class="mt-2 text-3xl sm:text-4xl font-bold tracking-tight text-stone-950">
+      Aman Prasad
+    </h1>
+    <p class="mt-3 text-base sm:text-lg leading-relaxed text-stone-600 max-w-2xl">
+      Deep dives into multi-agent AI architectures, Model Context Protocol (MCP)
+      integrations, data pipelines, and production web engineering.
+    </p>
+  </section>
+
+  <section class="mx-auto max-w-3xl px-6 pb-12">
+    <h2 class="text-xs font-semibold uppercase tracking-wider text-stone-400 mb-6">
+      Latest Articles
+    </h2>
+
+    <div class="space-y-6">
+      {posts.map((post) => {
+        const slug = post.data.slug ?? post.id;
+        const readTime = estimateReadTime(post.body);
+        const formattedDate = post.data.pubDate.toLocaleDateString('en-US', {
+          year: 'numeric',
+          month: 'short',
+          day: 'numeric',
+        });
+
+        return (
+          <article class="group rounded-2xl border border-stone-200/90 bg-white p-6 shadow-xs transition-all hover:border-stone-300 hover:shadow-md">
+            <a href={`/blog/${slug}/`} class="block">
+              <div class="flex flex-wrap items-center gap-2 text-xs font-medium text-stone-500">
+                <time datetime={post.data.pubDate.toISOString()}>
+                  {formattedDate}
+                </time>
+                <span aria-hidden="true">·</span>
+                <span>{readTime} min read</span>
+              </div>
+
+              <h3 class="mt-2 text-xl font-bold tracking-tight text-stone-950 group-hover:text-blue-600 transition-colors">
+                {post.data.title}
+              </h3>
+
+              <p class="mt-2 text-sm sm:text-base leading-relaxed text-stone-600">
+                {post.data.description}
+              </p>
+
+              {post.data.tags.length > 0 && (
+                <div class="mt-4 flex flex-wrap gap-2">
+                  {post.data.tags.slice(0, 5).map((tag) => (
+                    <span class="rounded-full bg-stone-100 px-2.5 py-0.5 text-xs font-medium text-stone-700 border border-stone-200/70">
+                      {tag}
+                    </span>
+                  ))}
+                </div>
+              )}
+            </a>
+          </article>
+        );
+      })}
+    </div>
+  </section>
 </Layout>

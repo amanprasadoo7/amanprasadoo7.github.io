@@ -1,11 +1,9 @@
 ---
 import { getCollection, render } from 'astro:content';
+import Layout from '../../layouts/Layout.astro';
 
 export async function getStaticPaths() {
-  const posts = await getCollection(
-    'blog',
-    ({ data }) => !data.draft
-  );
+  const posts = await getCollection('blog', ({ data }) => !data.draft);
 
   return posts.map((post) => ({
     params: {
@@ -17,62 +15,92 @@ export async function getStaticPaths() {
 
 const { post } = Astro.props;
 const { Content } = await render(post);
+
+const wordCount = post.body ? post.body.trim().split(/\s+/).length : 0;
+const readTime = Math.max(1, Math.ceil(wordCount / 220));
+const formattedDate = post.data.pubDate.toLocaleDateString('en-US', {
+  year: 'numeric',
+  month: 'long',
+  day: 'numeric',
+});
 ---
 
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width" />
+<Layout
+  title={`${post.data.title} | Aman Prasad`}
+  description={post.data.description}
+>
+  <article class="mx-auto max-w-3xl px-6 pt-10 pb-16">
+    <a
+      href="/"
+      class="inline-flex items-center gap-1.5 text-sm font-medium text-stone-500 hover:text-stone-950 transition-colors"
+    >
+      <span aria-hidden="true">←</span>
+      <span>All articles</span>
+    </a>
 
-    <title>{post.data.title} | Aman Prasad</title>
+    <header class="mt-6 pb-8 border-b border-stone-200">
+      <div class="flex flex-wrap items-center gap-2 text-sm text-stone-500">
+        <span>{post.data.author}</span>
+        <span aria-hidden="true">·</span>
+        <time datetime={post.data.pubDate.toISOString()}>{formattedDate}</time>
+        <span aria-hidden="true">·</span>
+        <span>{readTime} min read</span>
+      </div>
 
-    <meta
-      name="description"
-      content={post.data.description}
-    />
-  </head>
+      <h1 class="mt-3 text-3xl sm:text-4xl font-bold tracking-tight text-stone-950 leading-tight">
+        {post.data.title}
+      </h1>
 
-  <body>
-    <main>
-      <article>
-        <h1>{post.data.title}</h1>
+      <p class="mt-4 text-lg leading-relaxed text-stone-600">
+        {post.data.description}
+      </p>
 
-        <p>{post.data.description}</p>
+      {post.data.tags.length > 0 && (
+        <div class="mt-5 flex flex-wrap gap-2">
+          {post.data.tags.map((tag) => (
+            <span class="rounded-full bg-stone-100 px-3 py-1 text-xs font-medium text-stone-700 border border-stone-200/80">
+              {tag}
+            </span>
+          ))}
+        </div>
+      )}
+    </header>
 
-        <p>
-          By {post.data.author} |
-          {post.data.pubDate.toLocaleDateString('en-IN')}
-        </p>
+    <div class="prose mt-10">
+      <Content />
+    </div>
+  </article>
 
-        <hr />
+  <script type="module">
+    const mermaidBlocks = document.querySelectorAll('pre[data-language="mermaid"]');
+    if (mermaidBlocks.length > 0) {
+      const { default: mermaid } = await import(
+        'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs'
+      );
 
-        <Content />
-      </article>
-    </main>
-  </body>
-</html>
+      mermaid.initialize({
+        startOnLoad: false,
+        theme: 'neutral',
+        securityLevel: 'loose',
+        fontFamily: 'Inter, ui-sans-serif, system-ui, sans-serif',
+      });
 
-<style>
-  body {
-    max-width: 850px;
-    margin: 50px auto;
-    padding: 20px;
-    font-family: system-ui, sans-serif;
-    line-height: 1.8;
-    color: #222;
-  }
+      const targets = [];
+      for (const pre of mermaidBlocks) {
+        const source = pre.textContent ?? '';
+        const wrapper = document.createElement('div');
+        wrapper.className = 'mermaid-wrapper';
 
-  h1 {
-    font-size: 2.5rem;
-  }
+        const diagram = document.createElement('pre');
+        diagram.className = 'mermaid';
+        diagram.textContent = source;
 
-  article {
-    overflow-wrap: break-word;
-  }
+        wrapper.appendChild(diagram);
+        pre.replaceWith(wrapper);
+        targets.push(diagram);
+      }
 
-  pre {
-    padding: 20px;
-    background: #f2f2f2;
-    overflow-x: auto;
-  }
-</style>
+      await mermaid.run({ nodes: targets });
+    }
+  </script>
+</Layout>
