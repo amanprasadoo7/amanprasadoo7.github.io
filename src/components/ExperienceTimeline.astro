@@ -1,0 +1,172 @@
+---
+import { EXPERIENCES } from '../data/resume';
+---
+
+<section id="experience" class="mx-auto max-w-5xl px-6 py-14 border-t border-zinc-200/80 dark:border-zinc-800/80">
+  <div class="reveal flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+    <div>
+      <p class="text-xs font-mono uppercase tracking-wider text-cyan-600 dark:text-cyan-400">
+        Enterprise &amp; Government Roles
+      </p>
+      <h2 class="mt-1.5 font-display text-2xl sm:text-3xl font-bold tracking-tight text-zinc-950 dark:text-zinc-50">
+        Professional Experience
+      </h2>
+    </div>
+
+    <!-- Interactive Company Filter -->
+    <div id="exp-filters" class="flex flex-wrap gap-2">
+      <button
+        type="button"
+        data-exp-filter="all"
+        class="exp-filter-btn rounded-full px-3.5 py-1.5 text-xs font-medium border transition-all cursor-pointer bg-zinc-900 text-white border-zinc-900 dark:bg-zinc-100 dark:text-zinc-950 dark:border-zinc-100"
+      >
+        All Roles
+      </button>
+      {EXPERIENCES.map((exp) => (
+        <button
+          type="button"
+          data-exp-filter={exp.id}
+          class="exp-filter-btn rounded-full px-3.5 py-1.5 text-xs font-medium border transition-all cursor-pointer bg-white text-zinc-600 border-zinc-200 hover:border-zinc-300 dark:bg-zinc-900 dark:text-zinc-300 dark:border-zinc-800 dark:hover:border-zinc-700"
+        >
+          {exp.company}
+        </button>
+      ))}
+    </div>
+  </div>
+
+  <div class="space-y-8">
+    {EXPERIENCES.map((exp) => (
+      <article
+        data-exp-id={exp.id}
+        class="exp-card reveal rounded-2xl border border-zinc-200/90 dark:border-zinc-800 bg-white/85 dark:bg-zinc-900/65 p-6 sm:p-8 shadow-xs"
+      >
+        <div class="flex flex-col md:flex-row md:items-start justify-between gap-3 pb-6 border-b border-zinc-200/80 dark:border-zinc-800/80">
+          <div>
+            <div class="flex flex-wrap items-center gap-2.5">
+              <h3 class="font-display text-xl sm:text-2xl font-bold text-zinc-950 dark:text-zinc-50">
+                {exp.company}
+              </h3>
+              {exp.current ? (
+                <span class="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/30 px-2.5 py-0.5 text-[11px] font-mono font-medium text-emerald-700 dark:text-emerald-400">
+                  <span class="h-1.5 w-1.5 rounded-full bg-emerald-500"></span>
+                  Current
+                </span>
+              ) : (
+                <span class="rounded-full bg-zinc-100 dark:bg-zinc-800 px-2.5 py-0.5 text-[11px] font-mono text-zinc-600 dark:text-zinc-400">
+                  {exp.category}
+                </span>
+              )}
+            </div>
+            <p class="mt-1 text-base font-semibold text-cyan-700 dark:text-cyan-400">
+              {exp.role}
+            </p>
+          </div>
+
+          <div class="text-xs sm:text-sm font-mono text-zinc-500 dark:text-zinc-400 md:text-right shrink-0">
+            <div>{exp.period}</div>
+            <div class="mt-0.5">{exp.location}</div>
+          </div>
+        </div>
+
+        <p class="mt-5 text-sm sm:text-base leading-relaxed text-zinc-600 dark:text-zinc-400">
+          {exp.summary}
+        </p>
+
+        <!-- Sub-projects grid inside each role -->
+        <div class="mt-6 grid grid-cols-1 gap-4">
+          {exp.projects.map((proj) => (
+            <div class="spotlight-card rounded-xl border border-zinc-200/80 dark:border-zinc-800/90 bg-zinc-50/70 dark:bg-zinc-950/60 p-5">
+              <div class="flex flex-wrap items-start justify-between gap-3">
+                <div>
+                  <div class="flex flex-wrap items-center gap-2">
+                    <h4 class="font-display text-base sm:text-lg font-bold text-zinc-950 dark:text-zinc-100">
+                      {proj.name}
+                    </h4>
+                    {proj.badge && (
+                      <span class="rounded-md bg-cyan-500/10 border border-cyan-500/25 px-2 py-0.5 text-[11px] font-mono font-medium text-cyan-700 dark:text-cyan-300">
+                        {proj.badge}
+                      </span>
+                    )}
+                  </div>
+                  {proj.subtitle && (
+                    <p class="mt-0.5 text-xs font-mono text-zinc-500 dark:text-zinc-400">
+                      {proj.subtitle}
+                    </p>
+                  )}
+                </div>
+
+                <div class="flex flex-wrap items-center gap-2">
+                  {proj.blogSlug && (
+                    <a
+                      href={`/blog/${proj.blogSlug}/`}
+                      class="inline-flex items-center gap-1.5 rounded-lg bg-cyan-600/10 hover:bg-cyan-600/20 border border-cyan-500/30 px-3 py-1.5 text-xs font-semibold text-cyan-700 dark:text-cyan-300 transition-colors"
+                    >
+                      <span>{proj.blogLabel ?? 'Read Case Study'}</span>
+                      <span aria-hidden="true">→</span>
+                    </a>
+                  )}
+                  {proj.liveUrl && (
+                    <a
+                      href={proj.liveUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="inline-flex items-center gap-1 rounded-lg border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-900 px-2.5 py-1.5 text-xs font-medium text-zinc-700 dark:text-zinc-300 hover:border-zinc-400 dark:hover:border-zinc-500 transition-colors"
+                    >
+                      <span>Visit</span>
+                      <span>↗</span>
+                    </a>
+                  )}
+                </div>
+              </div>
+
+              <ul class="mt-3.5 space-y-2 text-sm leading-relaxed text-zinc-700 dark:text-zinc-300 list-disc pl-5 marker:text-cyan-500">
+                {proj.highlights.map((item) => (
+                  <li>{item}</li>
+                ))}
+              </ul>
+
+              <div class="mt-4 flex flex-wrap gap-1.5">
+                {proj.tech.map((t) => (
+                  <span class="rounded-md bg-white dark:bg-zinc-900 border border-zinc-200/80 dark:border-zinc-800 px-2 py-0.5 text-[11px] font-mono text-zinc-600 dark:text-zinc-400">
+                    {t}
+                  </span>
+                ))}
+              </div>
+            </div>
+          ))}
+        </div>
+      </article>
+    ))}
+  </div>
+</section>
+
+<script>
+  const expBtns = document.querySelectorAll<HTMLButtonElement>('.exp-filter-btn');
+  const expCards = document.querySelectorAll<HTMLElement>('.exp-card');
+
+  const activeExp = [
+    'bg-zinc-900', 'text-white', 'border-zinc-900',
+    'dark:bg-zinc-100', 'dark:text-zinc-950', 'dark:border-zinc-100',
+  ];
+  const inactiveExp = [
+    'bg-white', 'text-zinc-600', 'border-zinc-200', 'hover:border-zinc-300',
+    'dark:bg-zinc-900', 'dark:text-zinc-300', 'dark:border-zinc-800', 'dark:hover:border-zinc-700',
+  ];
+
+  expBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const selected = btn.dataset.expFilter ?? 'all';
+      expBtns.forEach((b) => {
+        b.classList.remove(...activeExp);
+        b.classList.add(...inactiveExp);
+      });
+      btn.classList.remove(...inactiveExp);
+      btn.classList.add(...activeExp);
+
+      expCards.forEach((card) => {
+        const visible = selected === 'all' || card.dataset.expId === selected;
+        card.style.display = visible ? '' : 'none';
+      });
+    });
+  });
+</script>

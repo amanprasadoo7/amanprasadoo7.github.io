@@ -1,0 +1,63 @@
+---
+title: "Local AI Gateway: Two-Phase Semantic Routing, LRU VRAM Eviction & SSE Streaming"
+description: "Designing an OpenAI-compatible Python/FastAPI inference gateway for Ollama with nomic-embed-text semantic routing, GPU VRAM management, MongoDB persistence, and a Next.js 14 frontend."
+pubDate: 2026-04-02
+author: "Aman Prasad"
+slug: "local-ai-gateway-semantic-routing"
+tags:
+  - FastAPI
+  - Next.js
+  - TypeScript
+  - Ollama
+  - MongoDB
+  - Open Source
+---
+
+# Local AI Gateway: Two-Phase Semantic Routing, LRU VRAM Eviction & SSE Streaming
+
+*Building an OpenAI-compatible local inference gateway in Python/FastAPI paired with a Next.js 14 + shadcn/ui + Framer Motion frontend for Ollama.*
+
+## 1. Why Local Model Gateways Need Routing & VRAM Management
+
+Running open-weight models locally with **Ollama** gives developers privacy and zero per-token API bills, but juggling specialist models (e.g., `qwen2.5-coder:1.5b` for code, `qwen3-vl:2b` for vision, `deepseek-r1:1.5b` for reasoning, `qwen3.5:4b` for general chat) creates two real operational problems:
+
+1. *Which specialist model should handle an `"model": "auto"` prompt?*
+2. *How do we prevent GPU out-of-memory (OOM) crashes when switching models?*
+
+**Local AI Gateway** solves both in a drop-in OpenAI-compatible API (`POST /v1/chat/completions`) paired with a streaming **Next.js 14** observability UI.
+
+## 2. System Architecture
+
+```mermaid
+flowchart TD
+    UI["Next.js 14 + shadcn/ui + Framer Motion"] --> Proxy["Next.js API Proxy Routes"]
+    Proxy --> API["FastAPI Gateway (/v1/chat/completions)"]
+    API --> VisionCheck{"Has Images?"}
+    VisionCheck -- "Yes" --> Vision["qwen3-vl:2b (Vision Model)"]
+    VisionCheck -- "No" --> Phase1["Phase 1: nomic-embed-text Cosine Similarity"]
+    Phase1 -- "Score >= 0.45-0.68" --> Target["Selected Specialist Model"]
+    Phase1 -- "Below Threshold" --> Phase2["Phase 2: qwen3.5:4b JSON Classifier"]
+    Phase2 --> Target
+    Vision --> VRAM["VRAM Tracker (LRU Eviction)"]
+    Target --> VRAM
+    VRAM --> Ollama["Ollama Runtime (SSE Stream + <think> Split)"]
+    Ollama --> Mongo["MongoDB (Turns, Routing & Token Counts)"]
+```
+
+## 3. Core Backend Capabilities (`local-ai-gateway`)
+
+### 3.1 Two-Phase Text & Vision Routing
+- **Vision-Aware Bypass:** If a message contains images (or server-side converted PDF pages via `POST /v1/files/upload`), the gateway routes directly to `qwen3-vl:2b`.
+- **Phase 1 — Semantic Fast Path:** Embeds the user message with `nomic-embed-text` and compares cosine similarity against pre-embedded route descriptions using a dynamic length-aware threshold (`0.45–0.68`).
+- **Phase 2 — Constrained JSON Classifier:** If no route clears the threshold, `qwen3.5:4b` classifies intent via constrained JSON output (`format: "json"`), explicitly excluding vision models for text-only prompts.
+
+### 3.2 Real-Time VRAM Management & Persistence
+- **LRU Eviction:** Tracks GPU memory per loaded model and automatically evicts the least-recently-used model before loading a new specialist, preventing OOM crashes.
+- **Chain-of-Thought Separation:** For reasoning models (`deepseek-r1`, `qwen3`), `<think>` blocks are separated from the final response and returned in their own field.
+- **MongoDB Conversation Replay:** Every turn is saved with routing metadata, token counts, and reasoning traces for replay via `GET /v1/conversations/{session_id}`.
+
+## 4. Next.js 14 Streaming Frontend (`local-ai-gateway-FE`)
+
+- **Real-Time SSE Chat:** Streams tokens, markdown, syntax-highlighted code blocks, and collapsible `<think>` reasoning blocks.
+- **Semantic Routing Badges & VRAM Sidebar:** Displays which model handled each turn, why it was chosen, prompt/completion token counts, and live GPU memory bars per model.
+- **Multimodal & Docker Ready:** Supports drag-and-drop image/PDF uploads, session history browsing, validated Next.js API proxy routes, and containerized deployment.

@@ -1,143 +1,56 @@
 ---
-import { getCollection } from 'astro:content';
 import Layout from '../layouts/Layout.astro';
-
-const posts = (await getCollection('blog', ({ data }) => !data.draft)).sort(
-  (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
-);
-
-const allTags = Array.from(new Set(posts.flatMap((post) => post.data.tags))).sort();
-
-function estimateReadTime(body?: string): number {
-  if (!body) return 1;
-  const words = body.trim().split(/\s+/).length;
-  return Math.max(1, Math.ceil(words / 220));
-}
+import Hero from '../components/Hero.astro';
+import EntrepreneurialJourney from '../components/EntrepreneurialJourney.astro';
+import ExperienceTimeline from '../components/ExperienceTimeline.astro';
+import ProjectsShowcase from '../components/ProjectsShowcase.astro';
+import SkillsMatrix from '../components/SkillsMatrix.astro';
+import WritingSection from '../components/WritingSection.astro';
+import { PROFILE } from '../data/resume';
 ---
 
 <Layout
-  title="Aman Prasad — Engineering Blog"
-  description="Technical case studies and notes on AI agents, MCP, distributed systems, and web architecture."
+  title={`${PROFILE.name} — ${PROFILE.headline}`}
+  description={PROFILE.summary}
 >
-  <section class="mx-auto max-w-3xl px-6 pt-14 pb-10">
-    <p class="text-sm font-medium uppercase tracking-wider text-blue-600 dark:text-blue-400">
-      Engineering &amp; Systems
-    </p>
-    <h1 class="mt-2 text-3xl sm:text-4xl font-bold tracking-tight text-stone-950 dark:text-stone-50">
-      Aman Prasad
-    </h1>
-    <p class="mt-3 text-base sm:text-lg leading-relaxed text-stone-600 dark:text-stone-400 max-w-2xl">
-      Deep dives into multi-agent AI architectures, Model Context Protocol (MCP)
-      integrations, data pipelines, and production web engineering.
-    </p>
-  </section>
+  <Hero />
+  <EntrepreneurialJourney />
+  <ExperienceTimeline />
+  <ProjectsShowcase />
+  <SkillsMatrix />
+  <WritingSection />
 
-  <section class="mx-auto max-w-3xl px-6 pb-12">
-    <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
-      <h2 class="text-xs font-semibold uppercase tracking-wider text-stone-400 dark:text-stone-500">
-        Latest Articles
-      </h2>
-    </div>
-
-    {allTags.length > 0 && (
-      <div id="tag-filters" class="mb-6 flex flex-wrap gap-2">
-        <button
-          type="button"
-          data-tag="all"
-          class="tag-filter-btn rounded-full px-3 py-1 text-xs font-medium border transition-colors cursor-pointer bg-stone-900 text-white border-stone-900 dark:bg-stone-100 dark:text-stone-950 dark:border-stone-100"
-        >
-          All
-        </button>
-        {allTags.map((tag) => (
+  <!-- Bottom CTA Banner -->
+  <section class="mx-auto max-w-5xl px-6 pt-8 pb-6">
+    <div class="reveal rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-gradient-to-br from-zinc-900 via-zinc-900 to-zinc-950 p-8 sm:p-10 text-zinc-100 shadow-xl">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-6">
+        <div class="max-w-xl">
+          <p class="text-xs font-mono uppercase tracking-wider text-cyan-400">Open to Opportunities</p>
+          <h2 class="mt-1.5 font-display text-2xl sm:text-3xl font-bold text-white">
+            Need an engineer who ships AI systems end-to-end?
+          </h2>
+          <p class="mt-2 text-sm sm:text-base text-zinc-400">
+            From permission-aware RAG and multi-agent MCP pipelines to full-stack Next.js &amp; FastAPI platforms.
+          </p>
+        </div>
+        <div class="flex flex-wrap items-center gap-3 shrink-0">
           <button
             type="button"
-            data-tag={tag}
-            class="tag-filter-btn rounded-full px-3 py-1 text-xs font-medium border transition-colors cursor-pointer bg-white text-stone-600 border-stone-200 hover:border-stone-300 dark:bg-stone-900 dark:text-stone-300 dark:border-stone-800 dark:hover:border-stone-700"
+            data-open-contact
+            class="rounded-xl bg-cyan-500 hover:bg-cyan-400 px-5 py-2.5 text-sm font-semibold text-zinc-950 active:scale-[0.98] transition-all cursor-pointer"
           >
-            {tag}
+            Get in touch →
           </button>
-        ))}
-      </div>
-    )}
-
-    <div id="posts-list" class="space-y-6">
-      {posts.map((post) => {
-        const slug = post.data.slug ?? post.id;
-        const readTime = estimateReadTime(post.body);
-        const formattedDate = post.data.pubDate.toLocaleDateString('en-US', {
-          year: 'numeric',
-          month: 'short',
-          day: 'numeric',
-        });
-
-        return (
-          <article
-            data-tags={JSON.stringify(post.data.tags)}
-            class="post-card group rounded-2xl border border-stone-200/90 dark:border-stone-800 bg-white dark:bg-stone-900/70 p-6 shadow-xs transition-all hover:border-stone-300 dark:hover:border-stone-700 hover:shadow-md"
+          <a
+            href={PROFILE.resumePdf}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="rounded-xl border border-zinc-700 hover:border-zinc-500 px-4 py-2.5 text-sm font-medium text-zinc-200 transition-colors"
           >
-            <a href={`/blog/${slug}/`} class="block">
-              <div class="flex flex-wrap items-center gap-2 text-xs font-medium text-stone-500 dark:text-stone-400">
-                <time datetime={post.data.pubDate.toISOString()}>
-                  {formattedDate}
-                </time>
-                <span aria-hidden="true">·</span>
-                <span>{readTime} min read</span>
-              </div>
-
-              <h3 class="mt-2 text-xl font-bold tracking-tight text-stone-950 dark:text-stone-50 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">
-                {post.data.title}
-              </h3>
-
-              <p class="mt-2 text-sm sm:text-base leading-relaxed text-stone-600 dark:text-stone-400">
-                {post.data.description}
-              </p>
-
-              {post.data.tags.length > 0 && (
-                <div class="mt-4 flex flex-wrap gap-2">
-                  {post.data.tags.slice(0, 5).map((tag) => (
-                    <span class="rounded-full bg-stone-100 dark:bg-stone-800 px-2.5 py-0.5 text-xs font-medium text-stone-700 dark:text-stone-300 border border-stone-200/70 dark:border-stone-700/70">
-                      {tag}
-                    </span>
-                  ))}
-                </div>
-              )}
-            </a>
-          </article>
-        );
-      })}
+            Resume PDF
+          </a>
+        </div>
+      </div>
     </div>
   </section>
-
-  <script>
-    const buttons = document.querySelectorAll<HTMLButtonElement>('.tag-filter-btn');
-    const cards = document.querySelectorAll<HTMLElement>('.post-card');
-
-    const activeClasses = [
-      'bg-stone-900', 'text-white', 'border-stone-900',
-      'dark:bg-stone-100', 'dark:text-stone-950', 'dark:border-stone-100',
-    ];
-    const inactiveClasses = [
-      'bg-white', 'text-stone-600', 'border-stone-200', 'hover:border-stone-300',
-      'dark:bg-stone-900', 'dark:text-stone-300', 'dark:border-stone-800', 'dark:hover:border-stone-700',
-    ];
-
-    buttons.forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const selected = btn.dataset.tag ?? 'all';
-
-        buttons.forEach((b) => {
-          b.classList.remove(...activeClasses);
-          b.classList.add(...inactiveClasses);
-        });
-        btn.classList.remove(...inactiveClasses);
-        btn.classList.add(...activeClasses);
-
-        cards.forEach((card) => {
-          const tags: string[] = JSON.parse(card.dataset.tags ?? '[]');
-          const visible = selected === 'all' || tags.includes(selected);
-          card.style.display = visible ? '' : 'none';
-        });
-      });
-    });
-  </script>
 </Layout>

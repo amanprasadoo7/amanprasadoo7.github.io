@@ -1,0 +1,68 @@
+---
+title: "Zero-Server Edge Document OCR in Web Workers"
+description: "Building a client-side document digitization pipeline with PaddleOCR, ONNX Runtime Web, OpenCV.js, and PDF.js to eliminate manual CRM admissions entry."
+pubDate: 2026-07-10
+author: "Aman Prasad"
+slug: "edge-document-ocr-web-workers"
+tags:
+  - Edge AI
+  - PaddleOCR
+  - ONNX Runtime Web
+  - OpenCV.js
+  - Web Workers
+  - TypeScript
+---
+
+# Zero-Server Edge Document OCR in Web Workers
+
+*Digitizing student admission documents directly inside the browser using PaddleOCR, ONNX Runtime Web, OpenCV.js, and PDF.js.*
+
+## 1. The Operational Bottleneck
+
+At **tradeAura** (`taura.fyi`), admissions staff previously had to manually transcribe student identity cards, fee receipts, and enrollment forms from uploaded PDFs and phone photos into our Next.js + PostgreSQL CRM.
+
+Sending raw student KYC documents to third-party cloud OCR APIs introduced three problems:
+
+1. **Privacy & Compliance:** Sensitive personal documents would leave our boundary and incur third-party processing overhead.
+2. **Per-Page API Costs:** High-volume admission batches would add recurring inference costs.
+3. **Network Latency:** Uploading multi-megabyte scans over mobile connections slowed down staff workflows.
+
+The solution was moving the entire OCR pipeline **to the client's browser** inside a dedicated Web Worker.
+
+## 2. Client-Side Pipeline Architecture
+
+Running computer vision and neural OCR models in the browser requires keeping the main UI thread completely responsive. Every heavy step—PDF rasterization, image preprocessing, text detection, and recognition—runs off-thread inside a **Web Worker**:
+
+```mermaid
+flowchart LR
+    File["Student PDF / Image Upload"] --> Main["Next.js CRM UI Thread"]
+    Main -- "Transferable ArrayBuffer" --> Worker["Dedicated Web Worker"]
+
+    subgraph EdgePipeline["Client-Side Edge OCR Pipeline"]
+        PDF["PDF.js (Page Rasterization)"]
+        CV["OpenCV.js (Deskew, Denoise, Contrast)"]
+        Det["PaddleOCR Detection (ONNX Runtime Web)"]
+        Rec["PaddleOCR Recognition (ONNX Runtime Web)"]
+        Parse["Field Extractor & Normalizer"]
+    end
+
+    Worker --> PDF --> CV --> Det --> Rec --> Parse
+    Parse -- "Structured CRM Draft JSON" --> Main
+```
+
+## 3. Key Engineering Decisions
+
+### 3.1 PDF.js + OpenCV.js Preprocessing
+Phone-captured admission documents often suffer from skew, uneven lighting, and low contrast. Before running neural inference:
+
+- **PDF.js** renders multi-page PDFs into offscreen canvas bitmaps at controlled DPI.
+- **OpenCV.js** applies adaptive thresholding, contrast normalization, and bounding-region cleanup so the text detector receives crisp inputs.
+
+### 3.2 PaddleOCR on ONNX Runtime Web
+We exported PaddleOCR's lightweight detection and recognition models to ONNX format and executed them via **ONNX Runtime Web** (WebAssembly / WebGL backends):
+
+- **Model Caching:** ONNX weights are cached in browser storage after the first load, making subsequent document scans near-instant.
+- **Zero Server Compute:** The Next.js backend never touches raw image pixels for OCR—it only receives the verified, structured JSON draft ready for PostgreSQL persistence.
+
+### 3.3 Human-in-the-Loop CRM Drafts
+Rather than blindly auto-committing OCR output to the database, the pipeline populates a **structured CRM admission draft** in `taura.fyi`. Admissions staff review highlighted fields, confirm or tweak any edge-case characters, and submit in seconds—eliminating manual data entry while keeping 100% human accountability.

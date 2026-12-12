@@ -1,0 +1,103 @@
+---
+title: "IllizeoAgent: Building a Deny-by-Default Permission-Aware RAG Platform"
+description: "How we architected an enterprise multi-store RAG platform with Qdrant RBAC pre-filtering, BGE-M3 hybrid retrieval, LangGraph multi-hop reasoning, and strict security gates."
+pubDate: 2026-05-18
+author: "Aman Prasad"
+slug: "illizeo-agent-permission-aware-rag"
+tags:
+  - RAG
+  - LangGraph
+  - Qdrant
+  - RBAC
+  - Python
+  - FastAPI
+  - System Architecture
+---
+
+# IllizeoAgent: Building a Deny-by-Default Permission-Aware RAG Platform
+
+*Enforcing document-level access control before retrieval so unauthorized text never reaches the language model.*
+
+## 1. The Multi-Tenant Security Problem
+
+In a multi-tenant HRMS like **Illizeo**, organizational documents—payroll policies, HR handbooks, compliance memos, and tenant-specific onboarding records—carry strict role-based visibility boundaries.
+
+A naive Retrieval-Augmented Generation (RAG) pipeline that retrieves top-$k$ chunks globally and filters permissions *after* generation (or in the prompt) is fundamentally unsafe:
+
+1. **Context leakage:** Unauthorized chunks still enter the LLM context window and can be surfaced via prompt injection.
+2. **Wasted retrieval budget:** Filtering post-retrieval can leave zero valid chunks for a user whose permitted documents ranked lower than restricted ones.
+3. **Non-deterministic re-ingestion:** Updating tenant documents without content hashing causes stale or duplicate vectors.
+
+**IllizeoAgent** was designed around a single non-negotiable invariant: **deny-by-default document-level RBAC enforced before retrieval**.
+
+## 2. Multi-Store Architecture
+
+To balance transactional integrity, low-latency vector search, raw artifact storage, and asynchronous ingestion, we combined four specialized stores behind a FastAPI service layer:
+
+```mermaid
+flowchart TD
+    User["Authenticated Tenant User"] --> API["FastAPI Gateway (OAuth/SSO + RBAC Claims)"]
+    API --> Agent["LangGraph Reasoning Agent"]
+
+    subgraph Retrieval["Permission-Aware Hybrid Retrieval"]
+        Rewrite["Query Rewriting & Multi-Hop Decomposition"]
+        Qdrant["Qdrant (RBAC Pre-Filter + BGE-M3 Dense & Sparse)"]
+        RRF["RRF Fusion + CrossEncoder Reranking"]
+        Expand["Parent-Section Expansion"]
+    end
+
+    subgraph Storage["Multi-Store Persistence"]
+        PG["PostgreSQL (Tenant Metadata & RBAC ACLs)"]
+        S3["S3 Object Store (Source Documents)"]
+        Redis["Redis (Cache & Async Task Queue)"]
+    end
+
+    Agent --> Rewrite
+    Rewrite --> Qdrant
+    Qdrant --> RRF
+    RRF --> Expand
+    Expand --> Agent
+
+    API --> PG
+    Qdrant -. "Document IDs & ACLs" .-> PG
+    S3 --> Ingestion["Idempotent Ingestion Pipeline"]
+    Redis --> Ingestion
+    Ingestion --> Qdrant
+```
+
+- **PostgreSQL:** Authoritative source for tenant boundaries, OAuth/SSO identities, role hierarchies, and document access-control lists (ACLs).
+- **Qdrant:** Stores BGE-M3 dense and sparse vectors alongside indexed RBAC payload metadata for pre-filtering.
+- **S3:** Immutable object storage for raw uploaded documents.
+- **Redis:** Task queue for asynchronous ingestion and response/embedding caching.
+
+## 3. Deterministic Ingestion at 4M-Word Scale
+
+Ingestion quality dictates retrieval quality. Rather than using generic fixed-character splitters, we built a deterministic three-stage pipeline:
+
+1. **Custom Markdown Parser:** Normalizes headings, tables, and lists while preserving section hierarchy.
+2. **Deny-by-Default RBAC Classifier:** Tags every document and derived chunk with explicit allowed roles and tenant IDs; documents without valid ACL metadata are quarantined rather than indexed.
+3. **Structure-Aware Parent/Child Chunker:** Produces small, high-precision child chunks for retrieval while maintaining pointers to broader parent sections for context expansion.
+
+Using content hashing, re-ingesting unchanged files is completely idempotent. Validated against a **~4M-word, 2,500-document corpus**, the pipeline produced **38,000 deterministic chunks** with zero duplicate drift.
+
+## 4. Hybrid Retrieval & LangGraph Agent Loop
+
+Enterprise HR queries often combine exact policy codes (keyword-heavy) with conceptual questions (semantic-heavy). We paired **BGE-M3** dense and sparse vectors in Qdrant with:
+
+- **Qdrant RBAC Pre-Filtering:** Applied *inside* the vector search query so only authorized chunks are candidates.
+- **Reciprocal Rank Fusion (RRF):** Merges dense semantic hits and sparse lexical matches into a unified candidate list.
+- **CrossEncoder Reranking & Parent-Section Expansion:** Reranks top candidates and expands winning child chunks to their parent sections so the LLM receives complete policy context.
+
+On top of retrieval, a **LangGraph** agent orchestrates:
+
+- **Query Rewriting & Multi-Hop Decomposition:** Breaks compound questions (e.g., comparing leave policies across two regional subsidiaries) into targeted sub-queries.
+- **Citation Verification:** Ensures every claim in the generated answer maps directly to a retrieved, authorized chunk ID.
+- **Abstention:** Explicitly abstains when retrieved evidence is insufficient instead of hallucinating policy details.
+
+## 5. Evaluation, Observability & Security Gates
+
+Before any prompt, chunking, or model change ships, it passes automated evaluation and security gates:
+
+- **Retrieval & Generation Quality:** `recall@10`, faithfulness, and citation validity benchmarks.
+- **RBAC-Leak Tests:** Automated adversarial queries verifying that users from Role A or Tenant B can never elicit chunks restricted to Role B or Tenant A.
+- **Prompt-Injection Tests:** Verifying that malicious instructions embedded inside documents or user queries cannot override RBAC boundaries or abstention rules.
