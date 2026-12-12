@@ -14,8 +14,9 @@ export async function getStaticPaths() {
 }
 
 const { post } = Astro.props;
-const { Content } = await render(post);
+const { Content, headings } = await render(post);
 
+const tocHeadings = headings.filter((h) => h.depth === 2 || h.depth === 3);
 const wordCount = post.body ? post.body.trim().split(/\s+/).length : 0;
 const readTime = Math.max(1, Math.ceil(wordCount / 220));
 const formattedDate = post.data.pubDate.toLocaleDateString('en-US', {
@@ -29,17 +30,29 @@ const formattedDate = post.data.pubDate.toLocaleDateString('en-US', {
   title={`${post.data.title} | Aman Prasad`}
   description={post.data.description}
 >
-  <article class="mx-auto max-w-3xl px-6 pt-10 pb-16">
-    <a
-      href="/"
-      class="inline-flex items-center gap-1.5 text-sm font-medium text-stone-500 hover:text-stone-950 transition-colors"
-    >
-      <span aria-hidden="true">←</span>
-      <span>All articles</span>
-    </a>
+  <div id="reading-progress" aria-hidden="true"></div>
 
-    <header class="mt-6 pb-8 border-b border-stone-200">
-      <div class="flex flex-wrap items-center gap-2 text-sm text-stone-500">
+  <article class="mx-auto max-w-3xl px-6 pt-10 pb-16">
+    <div class="flex items-center justify-between gap-4">
+      <a
+        href="/"
+        class="inline-flex items-center gap-1.5 text-sm font-medium text-stone-500 dark:text-stone-400 hover:text-stone-950 dark:hover:text-stone-50 transition-colors"
+      >
+        <span aria-hidden="true">←</span>
+        <span>All articles</span>
+      </a>
+
+      <button
+        id="copy-link-btn"
+        type="button"
+        class="inline-flex items-center gap-1.5 rounded-lg border border-stone-200 dark:border-stone-800 bg-white dark:bg-stone-900 px-3 py-1.5 text-xs font-medium text-stone-600 dark:text-stone-300 hover:bg-stone-100 dark:hover:bg-stone-800 transition-colors cursor-pointer"
+      >
+        <span>Copy link</span>
+      </button>
+    </div>
+
+    <header class="mt-6 pb-8 border-b border-stone-200 dark:border-stone-800">
+      <div class="flex flex-wrap items-center gap-2 text-sm text-stone-500 dark:text-stone-400">
         <span>{post.data.author}</span>
         <span aria-hidden="true">·</span>
         <time datetime={post.data.pubDate.toISOString()}>{formattedDate}</time>
@@ -47,18 +60,18 @@ const formattedDate = post.data.pubDate.toLocaleDateString('en-US', {
         <span>{readTime} min read</span>
       </div>
 
-      <h1 class="mt-3 text-3xl sm:text-4xl font-bold tracking-tight text-stone-950 leading-tight">
+      <h1 class="mt-3 text-3xl sm:text-4xl font-bold tracking-tight text-stone-950 dark:text-stone-50 leading-tight">
         {post.data.title}
       </h1>
 
-      <p class="mt-4 text-lg leading-relaxed text-stone-600">
+      <p class="mt-4 text-lg leading-relaxed text-stone-600 dark:text-stone-400">
         {post.data.description}
       </p>
 
       {post.data.tags.length > 0 && (
         <div class="mt-5 flex flex-wrap gap-2">
           {post.data.tags.map((tag) => (
-            <span class="rounded-full bg-stone-100 px-3 py-1 text-xs font-medium text-stone-700 border border-stone-200/80">
+            <span class="rounded-full bg-stone-100 dark:bg-stone-900 px-3 py-1 text-xs font-medium text-stone-700 dark:text-stone-300 border border-stone-200/80 dark:border-stone-800">
               {tag}
             </span>
           ))}
@@ -66,10 +79,97 @@ const formattedDate = post.data.pubDate.toLocaleDateString('en-US', {
       )}
     </header>
 
+    {tocHeadings.length > 0 && (
+      <details class="mt-8 rounded-xl border border-stone-200 dark:border-stone-800 bg-white dark:bg-stone-900/60 px-5 py-4">
+        <summary class="cursor-pointer text-sm font-semibold text-stone-800 dark:text-stone-200 select-none">
+          On this page
+        </summary>
+        <nav aria-label="Table of contents" class="mt-3 space-y-1.5 text-sm">
+          {tocHeadings.map((heading) => (
+            <a
+              href={`#${heading.slug}`}
+              class:list={[
+                'block text-stone-600 dark:text-stone-400 hover:text-blue-600 dark:hover:text-blue-400 transition-colors',
+                heading.depth === 3 ? 'pl-4 text-xs' : 'font-medium',
+              ]}
+            >
+              {heading.text}
+            </a>
+          ))}
+        </nav>
+      </details>
+    )}
+
     <div class="prose mt-10">
       <Content />
     </div>
   </article>
+
+  <!-- Fullscreen Mermaid Lightbox Modal -->
+  <div id="mermaid-modal" class="mermaid-modal" role="dialog" aria-modal="true" aria-label="Diagram viewer">
+    <div class="mermaid-modal-bar">
+      <span class="font-medium">Diagram Viewer · Drag to pan, scroll to zoom</span>
+      <div class="mermaid-controls">
+        <button id="modal-zoom-out" type="button" class="mermaid-btn" aria-label="Zoom out">−</button>
+        <span id="modal-zoom-label" class="min-w-12 text-center text-xs font-mono">100%</span>
+        <button id="modal-zoom-in" type="button" class="mermaid-btn" aria-label="Zoom in">+</button>
+        <button id="modal-zoom-reset" type="button" class="mermaid-btn">Reset</button>
+        <button id="modal-close" type="button" class="mermaid-btn ml-2" aria-label="Close diagram viewer">✕ Close</button>
+      </div>
+    </div>
+    <div id="mermaid-modal-canvas" class="mermaid-modal-canvas">
+      <div id="mermaid-modal-content" class="mermaid-modal-content"></div>
+    </div>
+  </div>
+
+  <script>
+    // 1. Reading progress bar
+    const progressBar = document.getElementById('reading-progress');
+    const updateProgress = () => {
+      if (!progressBar) return;
+      const scrollTop = window.scrollY;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0;
+      progressBar.style.width = `${pct}%`;
+    };
+    window.addEventListener('scroll', updateProgress, { passive: true });
+    updateProgress();
+
+    // 2. Copy article link
+    const copyLinkBtn = document.getElementById('copy-link-btn');
+    copyLinkBtn?.addEventListener('click', async () => {
+      await navigator.clipboard.writeText(window.location.href);
+      const label = copyLinkBtn.querySelector('span');
+      if (label) {
+        label.textContent = 'Copied!';
+        setTimeout(() => {
+          label.textContent = 'Copy link';
+        }, 1800);
+      }
+    });
+
+    // 3. Copy code buttons on non-Mermaid code blocks
+    document.querySelectorAll<HTMLPreElement>('.prose pre:not([data-language="mermaid"])').forEach((pre) => {
+      const wrapper = document.createElement('div');
+      wrapper.className = 'code-block-wrapper';
+      pre.parentNode?.insertBefore(wrapper, pre);
+      wrapper.appendChild(pre);
+
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'copy-code-btn';
+      btn.textContent = 'Copy';
+      btn.addEventListener('click', async () => {
+        const text = pre.querySelector('code')?.textContent ?? pre.textContent ?? '';
+        await navigator.clipboard.writeText(text);
+        btn.textContent = 'Copied!';
+        setTimeout(() => {
+          btn.textContent = 'Copy';
+        }, 1800);
+      });
+      wrapper.appendChild(btn);
+    });
+  </script>
 
   <script type="module">
     const mermaidBlocks = document.querySelectorAll('pre[data-language="mermaid"]');
@@ -78,29 +178,180 @@ const formattedDate = post.data.pubDate.toLocaleDateString('en-US', {
         'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs'
       );
 
-      mermaid.initialize({
-        startOnLoad: false,
-        theme: 'neutral',
-        securityLevel: 'loose',
-        fontFamily: 'Inter, ui-sans-serif, system-ui, sans-serif',
+      const modal = document.getElementById('mermaid-modal');
+      const modalCanvas = document.getElementById('mermaid-modal-canvas');
+      const modalContent = document.getElementById('mermaid-modal-content');
+      const modalZoomLabel = document.getElementById('modal-zoom-label');
+      const modalZoomIn = document.getElementById('modal-zoom-in');
+      const modalZoomOut = document.getElementById('modal-zoom-out');
+      const modalZoomReset = document.getElementById('modal-zoom-reset');
+      const modalClose = document.getElementById('modal-close');
+
+      let modalScale = 1;
+      let panX = 0;
+      let panY = 0;
+      let isDragging = false;
+      let startX = 0;
+      let startY = 0;
+
+      const applyModalTransform = () => {
+        if (!modalContent || !modalZoomLabel) return;
+        modalContent.style.transform = `translate(${panX}px, ${panY}px) scale(${modalScale})`;
+        modalZoomLabel.textContent = `${Math.round(modalScale * 100)}%`;
+      };
+
+      const openModal = (svgHtml) => {
+        if (!modal || !modalContent) return;
+        modalContent.innerHTML = svgHtml;
+        const svg = modalContent.querySelector('svg');
+        if (svg) {
+          svg.style.maxWidth = 'none';
+          svg.style.width = 'min(85vw, 1100px)';
+          svg.style.height = 'auto';
+        }
+        modalScale = 1;
+        panX = 0;
+        panY = 0;
+        applyModalTransform();
+        modal.classList.add('open');
+        document.body.style.overflow = 'hidden';
+      };
+
+      const closeModal = () => {
+        if (!modal) return;
+        modal.classList.remove('open');
+        document.body.style.overflow = '';
+      };
+
+      modalZoomIn?.addEventListener('click', () => {
+        modalScale = Math.min(4, +(modalScale + 0.25).toFixed(2));
+        applyModalTransform();
+      });
+      modalZoomOut?.addEventListener('click', () => {
+        modalScale = Math.max(0.4, +(modalScale - 0.25).toFixed(2));
+        applyModalTransform();
+      });
+      modalZoomReset?.addEventListener('click', () => {
+        modalScale = 1;
+        panX = 0;
+        panY = 0;
+        applyModalTransform();
+      });
+      modalClose?.addEventListener('click', closeModal);
+      modalCanvas?.addEventListener('click', (e) => {
+        if (e.target === modalCanvas) closeModal();
+      });
+      modalCanvas?.addEventListener(
+        'wheel',
+        (e) => {
+          e.preventDefault();
+          const delta = e.deltaY < 0 ? 0.15 : -0.15;
+          modalScale = Math.min(4, Math.max(0.4, +(modalScale + delta).toFixed(2)));
+          applyModalTransform();
+        },
+        { passive: false }
+      );
+      modalCanvas?.addEventListener('pointerdown', (e) => {
+        if (e.target === modalCanvas) return;
+        isDragging = true;
+        startX = e.clientX - panX;
+        startY = e.clientY - panY;
+      });
+      window.addEventListener('pointermove', (e) => {
+        if (!isDragging) return;
+        panX = e.clientX - startX;
+        panY = e.clientY - startY;
+        applyModalTransform();
+      });
+      window.addEventListener('pointerup', () => {
+        isDragging = false;
+      });
+      window.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && modal?.classList.contains('open')) {
+          closeModal();
+        }
       });
 
-      const targets = [];
-      for (const pre of mermaidBlocks) {
+      const cards = [];
+
+      for (const [index, pre] of Array.from(mermaidBlocks).entries()) {
         const source = pre.textContent ?? '';
-        const wrapper = document.createElement('div');
-        wrapper.className = 'mermaid-wrapper';
+        const card = document.createElement('div');
+        card.className = 'mermaid-card';
+        card.dataset.mermaidSource = source;
 
-        const diagram = document.createElement('pre');
-        diagram.className = 'mermaid';
-        diagram.textContent = source;
+        const toolbar = document.createElement('div');
+        toolbar.className = 'mermaid-toolbar';
+        toolbar.innerHTML = `
+          <span class="font-medium">Diagram</span>
+          <div class="mermaid-controls">
+            <button type="button" class="mermaid-btn" data-action="zoom-out" aria-label="Zoom out">−</button>
+            <span class="min-w-10 text-center font-mono" data-zoom-label>100%</span>
+            <button type="button" class="mermaid-btn" data-action="zoom-in" aria-label="Zoom in">+</button>
+            <button type="button" class="mermaid-btn" data-action="reset">Reset</button>
+            <button type="button" class="mermaid-btn" data-action="expand">⤢ Magnify</button>
+          </div>
+        `;
 
-        wrapper.appendChild(diagram);
-        pre.replaceWith(wrapper);
-        targets.push(diagram);
+        const viewport = document.createElement('div');
+        viewport.className = 'mermaid-viewport';
+
+        const stage = document.createElement('div');
+        stage.className = 'mermaid-stage';
+
+        viewport.appendChild(stage);
+        card.appendChild(toolbar);
+        card.appendChild(viewport);
+        pre.replaceWith(card);
+
+        let inlineScale = 1;
+        const zoomLabel = toolbar.querySelector('[data-zoom-label]');
+        const updateInlineZoom = () => {
+          stage.style.transform = `scale(${inlineScale})`;
+          if (zoomLabel) zoomLabel.textContent = `${Math.round(inlineScale * 100)}%`;
+        };
+
+        toolbar.querySelector('[data-action="zoom-in"]')?.addEventListener('click', () => {
+          inlineScale = Math.min(2.5, +(inlineScale + 0.2).toFixed(2));
+          updateInlineZoom();
+        });
+        toolbar.querySelector('[data-action="zoom-out"]')?.addEventListener('click', () => {
+          inlineScale = Math.max(0.6, +(inlineScale - 0.2).toFixed(2));
+          updateInlineZoom();
+        });
+        toolbar.querySelector('[data-action="reset"]')?.addEventListener('click', () => {
+          inlineScale = 1;
+          updateInlineZoom();
+        });
+        toolbar.querySelector('[data-action="expand"]')?.addEventListener('click', () => {
+          openModal(stage.innerHTML);
+        });
+        viewport.addEventListener('click', () => {
+          openModal(stage.innerHTML);
+        });
+
+        cards.push({ id: `mermaid-svg-${index}`, source, stage });
       }
 
-      await mermaid.run({ nodes: targets });
+      const renderAll = async (isDark) => {
+        mermaid.initialize({
+          startOnLoad: false,
+          theme: isDark ? 'dark' : 'neutral',
+          securityLevel: 'loose',
+          fontFamily: 'Inter, ui-sans-serif, system-ui, sans-serif',
+        });
+
+        for (const item of cards) {
+          const { svg } = await mermaid.render(`${item.id}-${Date.now()}`, item.source);
+          item.stage.innerHTML = svg;
+        }
+      };
+
+      await renderAll(document.documentElement.classList.contains('dark'));
+
+      window.addEventListener('theme-change', async (e) => {
+        await renderAll(e.detail?.isDark ?? document.documentElement.classList.contains('dark'));
+      });
     }
   </script>
 </Layout>
