@@ -1,0 +1,78 @@
+---
+import { getCollection, render } from 'astro:content';
+
+export async function getStaticPaths() {
+  const posts = await getCollection(
+    'blog',
+    ({ data }) => !data.draft
+  );
+
+  return posts.map((post) => ({
+    params: {
+      slug: post.data.slug ?? post.id,
+    },
+    props: { post },
+  }));
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+---
+
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width" />
+
+    <title>{post.data.title} | Aman Prasad</title>
+
+    <meta
+      name="description"
+      content={post.data.description}
+    />
+  </head>
+
+  <body>
+    <main>
+      <article>
+        <h1>{post.data.title}</h1>
+
+        <p>{post.data.description}</p>
+
+        <p>
+          By {post.data.author} |
+          {post.data.pubDate.toLocaleDateString('en-IN')}
+        </p>
+
+        <hr />
+
+        <Content />
+      </article>
+    </main>
+  </body>
+</html>
+
+<style>
+  body {
+    max-width: 850px;
+    margin: 50px auto;
+    padding: 20px;
+    font-family: system-ui, sans-serif;
+    line-height: 1.8;
+    color: #222;
+  }
+
+  h1 {
+    font-size: 2.5rem;
+  }
+
+  article {
+    overflow-wrap: break-word;
+  }
+
+  pre {
+    padding: 20px;
+    background: #f2f2f2;
+    overflow-x: auto;
+  }
+</style>
