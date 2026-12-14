@@ -1,0 +1,124 @@
+---
+import EntrepreneurialJourney from './EntrepreneurialJourney.astro';
+import ExperienceTimeline from './ExperienceTimeline.astro';
+---
+
+<section id="experience" class="mx-auto max-w-5xl px-6 py-14 border-t border-zinc-200/80 dark:border-zinc-800/80">
+  <!-- Unified Experience Header & Recruiter Toggle -->
+  <div class="reveal flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+    <div>
+      <p class="text-xs font-mono uppercase tracking-wider text-cyan-600 dark:text-cyan-400">
+        Career &amp; Venture Timeline
+      </p>
+      <h2 class="mt-1.5 font-display text-2xl sm:text-3xl font-bold tracking-tight text-zinc-950 dark:text-zinc-50">
+        Experience
+      </h2>
+    </div>
+
+    <!-- Segmented Switch: All | Professional Experience | Entrepreneurial Journey -->
+    <div
+      role="tablist"
+      aria-label="Filter experience by category"
+      class="inline-flex flex-wrap items-center gap-1 rounded-xl border border-zinc-200/90 dark:border-zinc-800 bg-zinc-100/80 dark:bg-zinc-900/80 p-1 self-start md:self-auto"
+    >
+      <button
+        type="button"
+        role="tab"
+        aria-selected="true"
+        data-exp-mode="all"
+        class="exp-mode-btn rounded-lg px-3.5 py-1.5 text-xs font-semibold transition-all cursor-pointer bg-white text-zinc-950 shadow-xs dark:bg-zinc-100 dark:text-zinc-950"
+      >
+        All
+      </button>
+      <button
+        type="button"
+        role="tab"
+        aria-selected="false"
+        data-exp-mode="professional"
+        class="exp-mode-btn rounded-lg px-3.5 py-1.5 text-xs font-medium transition-all cursor-pointer text-zinc-600 hover:text-zinc-950 dark:text-zinc-400 dark:hover:text-zinc-100"
+      >
+        Professional Experience
+      </button>
+      <button
+        type="button"
+        role="tab"
+        aria-selected="false"
+        data-exp-mode="entrepreneurial"
+        class="exp-mode-btn rounded-lg px-3.5 py-1.5 text-xs font-medium transition-all cursor-pointer text-zinc-600 hover:text-zinc-950 dark:text-zinc-400 dark:hover:text-zinc-100"
+      >
+        Entrepreneurial Journey
+      </button>
+    </div>
+  </div>
+
+  <div class="space-y-12">
+    <div id="exp-panel-entrepreneurial">
+      <EntrepreneurialJourney />
+    </div>
+
+    <div id="exp-panel-professional">
+      <ExperienceTimeline />
+    </div>
+  </div>
+</section>
+
+<script>
+  const modeBtns = document.querySelectorAll<HTMLButtonElement>('.exp-mode-btn');
+  const entrepreneurialPanel = document.getElementById('exp-panel-entrepreneurial');
+  const professionalPanel = document.getElementById('exp-panel-professional');
+
+  const activeModeClasses = [
+    'bg-white', 'text-zinc-950', 'font-semibold', 'shadow-xs',
+    'dark:bg-zinc-100', 'dark:text-zinc-950',
+  ];
+  const inactiveModeClasses = [
+    'text-zinc-600', 'hover:text-zinc-950', 'font-medium',
+    'dark:text-zinc-400', 'dark:hover:text-zinc-100',
+  ];
+
+  function setExperienceMode(mode: 'all' | 'professional' | 'entrepreneurial') {
+    modeBtns.forEach((btn) => {
+      const isSelected = btn.dataset.expMode === mode;
+      btn.setAttribute('aria-selected', String(isSelected));
+      if (isSelected) {
+        btn.classList.remove(...inactiveModeClasses);
+        btn.classList.add(...activeModeClasses);
+      } else {
+        btn.classList.remove(...activeModeClasses);
+        btn.classList.add(...inactiveModeClasses);
+      }
+    });
+
+    if (entrepreneurialPanel) {
+      entrepreneurialPanel.style.display =
+        mode === 'all' || mode === 'entrepreneurial' ? '' : 'none';
+    }
+    if (professionalPanel) {
+      professionalPanel.style.display =
+        mode === 'all' || mode === 'professional' ? '' : 'none';
+    }
+  }
+
+  modeBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const mode = (btn.dataset.expMode ?? 'all') as 'all' | 'professional' | 'entrepreneurial';
+      setExperienceMode(mode);
+    });
+  });
+
+  // Sync with #entrepreneurial hash links in header/mobile nav
+  function syncFromHash() {
+    if (window.location.hash === '#entrepreneurial') {
+      setExperienceMode('entrepreneurial');
+    }
+  }
+
+  syncFromHash();
+  window.addEventListener('hashchange', syncFromHash);
+
+  document.querySelectorAll('a[href="/#entrepreneurial"], a[href="#entrepreneurial"]').forEach((link) => {
+    link.addEventListener('click', () => {
+      setExperienceMode('entrepreneurial');
+    });
+  });
+</script>

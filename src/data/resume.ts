@@ -8,6 +8,20 @@ export interface ExperienceProject {
   blogSlug?: string;
   blogLabel?: string;
   liveUrl?: string;
+  liveLabel?: string;
+}
+
+export interface RecognitionItem {
+  id: string;
+  title: string;
+  issuer: string;
+  organization: string;
+  date: string;
+  summary: string;
+  highlights: string[];
+  linkUrl: string;
+  linkLabel: string;
+  tags: string[];
 }
 
 export interface ExperienceItem {
@@ -96,7 +110,7 @@ export const ENTREPRENEURIAL_VENTURE: EntrepreneurialVenture = {
   period: 'May 2026 – Present',
   location: 'Lucknow, India',
   story:
-    'After wrapping up my tenure at Augurs Technologies, I took a deliberate 6-month sabbatical to pursue an entrepreneurial journey and build a service-and-product company from the ground up. Co-founded with my sister—who brings deep domain expertise in financial markets—tradeAura combines market education and asset management with an AI-first engineering stack, proprietary learning products, and full-cycle digital growth services.',
+    'After wrapping up my tenure at Augurs Technologies, I took a deliberate 6-month sabbatical to pursue an entrepreneurial journey and build a service-and-product company from the ground up. Co-founded with my sister—who brings deep domain expertise in financial markets—tradeAura combines market education and asset management with an AI-first engineering stack, proprietary learning products, and full-cycle digital growth services, while leading a 4-developer engineering team across platform delivery.',
   verticals: [
     {
       number: '01',
@@ -195,7 +209,7 @@ export const EXPERIENCES: ExperienceItem[] = [
     period: 'Dec 2023 – May 2026',
     category: 'Enterprise',
     summary:
-      'Architected and shipped multi-tenant enterprise platforms, permission-aware RAG systems, real-time conversational voice/text AI assistants, and PII security guardrails.',
+      'Led a 4-developer engineering team and mentored 5–7 AI interns while architecting and shipping multi-tenant enterprise platforms, permission-aware RAG systems, real-time conversational voice/text AI assistants, and PII security guardrails.',
     projects: [
       {
         id: 'illizeo',
@@ -248,6 +262,30 @@ export const EXPERIENCES: ExperienceItem[] = [
           'Standardized Dockerized services using multi-stage builds, slim runtime images, dependency isolation, and layer optimization.',
         ],
         tech: ['Microsoft Presidio', 'Docker', 'Multi-Stage Builds', 'PII Redaction'],
+      },
+      {
+        id: 'augurs-leadership-mentorship',
+        name: 'Engineering Team Leadership & AI Intern Mentorship',
+        subtitle: '4-Developer Team · 5–7 AI Interns',
+        badge: 'Leadership & Teaching',
+        highlights: [
+          'Led a 4-developer engineering team across system architecture, code reviews, sprint planning, and production delivery.',
+          'Trained and mentored 5–7 AI interns on AI fundamentals, RAG techniques, AI-assisted workflows, Git, machine learning concepts, and software engineering best practices.',
+        ],
+        tech: ['Team Leadership', 'AI Fundamentals', 'RAG Techniques', 'AI-Assisted Workflows', 'Git', 'ML', 'Mentorship'],
+      },
+      {
+        id: 'kaushal-disha-recognition',
+        name: 'Kaushal Disha Portal (Govt. of UP) — Ministerial Recognition',
+        subtitle: 'Content & Training Video Creation Team · Social Impact',
+        badge: 'GovTech Recognition',
+        liveUrl: 'https://www.linkedin.com/posts/amanprasad_activity-7417903524254126081-CoQb',
+        liveLabel: 'View LinkedIn Post',
+        highlights: [
+          'Honored as part of the Augurs Technologies team receiving a Letter of Appreciation from the Hon\'ble Minister of Skill Development and Entrepreneurship (Govt. of India) for impactful rural youth training, skill development, and placement.',
+          'Contributed to the Content and Training Video Creation Team delivering structured training modules now live on the Kaushal Disha Portal (Government of Uttar Pradesh).',
+        ],
+        tech: ['Kaushal Disha Portal', 'Skill Development', 'Technical Training', 'GovTech'],
       },
     ],
   },
@@ -417,5 +455,24 @@ export const EDUCATION: EducationItem[] = [
     institution: 'MIT University of Meghalaya',
     location: 'Shillong, India',
     period: '2015 – 2019',
+  },
+];
+
+export const RECOGNITIONS: RecognitionItem[] = [
+  {
+    id: 'kaushal-disha-ministerial-recognition',
+    title: 'Letter of Appreciation — Ministry of Skill Development & Entrepreneurship',
+    issuer: 'Hon\'ble Minister of Skill Development & Entrepreneurship, Govt. of India',
+    organization: 'Augurs Technologies · Content & Training Video Creation Team',
+    date: 'Jan 2026',
+    summary:
+      'Recognized for impactful contribution as a Project Implementation Agency in training, skill development, and placement of rural youth—with training modules published on the Government of Uttar Pradesh\'s Kaushal Disha Portal.',
+    highlights: [
+      'Named in the Content and Training Video Creation Team for transforming technical knowledge into accessible learning experiences.',
+      'Training content and video modules deployed on the Kaushal Disha Portal (Govt. of UP) to help youth build sustainable careers.',
+    ],
+    linkUrl: 'https://www.linkedin.com/posts/amanprasad_activity-7417903524254126081-CoQb',
+    linkLabel: 'View LinkedIn Milestone',
+    tags: ['Kaushal Disha Portal', 'Govt. of UP', 'Skill India', 'Technical Training', 'Social Impact'],
   },
 ];

@@ -2,15 +2,15 @@
 import { EXPERIENCES } from '../data/resume';
 ---
 
-<section id="experience" class="mx-auto max-w-5xl px-6 py-14 border-t border-zinc-200/80 dark:border-zinc-800/80">
-  <div class="reveal flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+<div id="professional-experience">
+  <div class="reveal flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
     <div>
       <p class="text-xs font-mono uppercase tracking-wider text-cyan-600 dark:text-cyan-400">
         Enterprise &amp; Government Roles
       </p>
-      <h2 class="mt-1.5 font-display text-2xl sm:text-3xl font-bold tracking-tight text-zinc-950 dark:text-zinc-50">
+      <h3 class="mt-1.5 font-display text-xl sm:text-2xl font-bold tracking-tight text-zinc-950 dark:text-zinc-50">
         Professional Experience
-      </h2>
+      </h3>
     </div>
 
     <!-- Interactive Company Filter -->
@@ -112,7 +112,7 @@ import { EXPERIENCES } from '../data/resume';
                       rel="noopener noreferrer"
                       class="inline-flex items-center gap-1 rounded-lg border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-900 px-2.5 py-1.5 text-xs font-medium text-zinc-700 dark:text-zinc-300 hover:border-zinc-400 dark:hover:border-zinc-500 transition-colors"
                     >
-                      <span>Visit</span>
+                      <span>{proj.liveLabel ?? 'Visit'}</span>
                       <span>↗</span>
                     </a>
                   )}
@@ -138,7 +138,7 @@ import { EXPERIENCES } from '../data/resume';
       </article>
     ))}
   </div>
-</section>
+</div>
 
 <script>
   const expBtns = document.querySelectorAll<HTMLButtonElement>('.exp-filter-btn');
