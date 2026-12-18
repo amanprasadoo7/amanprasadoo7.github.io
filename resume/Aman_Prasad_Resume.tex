@@ -1,0 +1,176 @@
+%-------------------------
+% Aman Prasad - Resume (2-Page ATS-Friendly LaTeX)
+% Compiles cleanly with pdfLaTeX on Overleaf or TeX Live
+%------------------------
+
+\documentclass[10pt,letterpaper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[top=0.35in,bottom=0.32in,left=0.42in,right=0.42in]{geometry}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{tabularx}
+
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+
+% Section formatting
+\titleformat{\section}
+  {\vspace{4pt}\bfseries\normalsize}
+  {}{0em}{\MakeUppercase}
+  [\titlerule\vspace{2pt}]
+\titlespacing*{\section}{0pt}{4pt}{1.5pt}
+
+% Custom helpers
+\newcommand{\resSubheading}[4]{
+  \vspace{4pt}
+  \begin{tabular*}{\textwidth}{@{}l@{\extracolsep{\fill}}r@{}}
+    \textbf{#1} & #2 \\
+    \textit{#3} & \textit{#4} \\
+  \end{tabular*}
+  \vspace{2pt}
+}
+
+\newcommand{\projHeading}[2]{
+  \vspace{3pt}
+  \textbf{#1} $|$ \textit{#2}
+  \vspace{1pt}
+}
+
+\setlist[itemize]{
+  leftmargin=14pt,
+  itemsep=0.5pt,
+  parsep=0pt,
+  topsep=0.5pt,
+  partopsep=0pt
+}
+
+\begin{document}
+
+%---------- HEADER ----------
+\begin{center}
+  {\LARGE \textbf{Aman Prasad}} \\[4pt]
+  \small Lucknow, Uttar Pradesh, India $|$ +91 88407 09472 $|$ \href{mailto:amanprasad5455@gmail.com}{amanprasad5455@gmail.com} \\
+  \href{https://linkedin.com/in/amanprasad}{linkedin.com/in/amanprasad} $|$ \href{https://github.com/amanprasadoo7}{github.com/amanprasadoo7} $|$ \href{https://amanprasadoo7.github.io}{amanprasadoo7.github.io}
+\end{center}
+\vspace{-8pt}
+
+%---------- PROFESSIONAL SUMMARY ----------
+\section{Professional Summary}
+\small
+Forward-deployed backend and AI solutions engineer with 5 years of experience translating ambiguous customer, operational, and regulatory requirements into production software---delivering end-to-end from discovery and data modeling to multi-system integrations and AI guardrails. Proven track record shipping enterprise platforms including a multi-tenant HRMS with self-service tenant onboarding, a government-sector HRMS, a permission-aware RAG platform, and real-time conversational AI assistants. Strong in relational schema design, REST/webhook and OAuth/SSO integrations, RBAC, PII redaction, and multi-provider LLM orchestration across PostgreSQL, MySQL, Redis, and vector stores, with working knowledge of Neo4j (Cypher). Founding Engineer \& Tech Lead of a trading-education venture, shipping production GenAI, quant practice labs, 37-table CRM/finance automation, and WebGPU/WASM edge OCR systems end-to-end on TypeScript, Next.js, PostgreSQL (Neon), and Vercel AI SDK.
+
+%---------- TECHNICAL SKILLS ----------
+\section{Technical Skills}
+\small
+\begin{itemize}[leftmargin=0pt,label={},itemsep=1.2pt]
+  \item \textbf{Languages:} Python, TypeScript, JavaScript, SQL, Bash, PHP
+  \item \textbf{Data \& Storage:} Graph Databases (Neo4j, Cypher), PostgreSQL (Neon), MySQL, MongoDB, Redis, DuckDB, S3/MinIO, Vector Databases (Qdrant, Milvus, ChromaDB)
+  \item \textbf{Backend \& APIs:} FastAPI, Node.js, Next.js API Routes, Webhooks, Pydantic, Django, Laravel, REST \& WebSocket API design, async task queues, microservices
+  \item \textbf{Security \& Data Governance:} Role-based access control (RBAC), deny-by-default document-level access control, PII detection and redaction (Microsoft Presidio, client-side OCR/canvas redaction), OAuth/SSO
+  \item \textbf{GenAI \& Agentic Systems:} LangChain, LangGraph, Vercel AI SDK, multi-step tool-calling, agentic workflows, multi-provider LLM routing (Gemini, Groq, OpenRouter, Ollama, self-hosted), prompt versioning, LLM-as-a-judge, RAGAS evaluation
+  \item \textbf{RAG \& Retrieval:} End-to-end pipelines (ingestion, chunking, embedding, hybrid retrieval, RRF fusion, reranking), BGE-M3, Sentence-Transformers
+  \item \textbf{Edge / Document AI:} PaddleOCR (PP-OCRv6), ONNX Runtime Web (WebGPU/WASM SIMD), OpenCV.js, PDF.js, pdf-lib, pdfkit
+  \item \textbf{Speech \& Real-time:} Whisper STT, Edge TTS, speech-to-speech pipelines, WebSocket streaming
+  \item \textbf{Infrastructure \& DevOps:} Docker (multi-stage builds), Linux, Git, CI/CD (GitHub Actions), Fly.io, Vercel, uptime monitoring
+  \item \textbf{Frontend:} React, Next.js (14/15), Tailwind CSS, Three.js, React Three Fiber, GSAP, Framer Motion
+\end{itemize}
+
+%---------- PROFESSIONAL EXPERIENCE ----------
+\section{Professional Experience}
+\small
+
+\resSubheading{Augurs Technologies}{Lucknow, India}{Senior Software Engineer -- Python}{Dec 2023 -- May 2026}
+
+\projHeading{Illizeo (Multi-Tenant HRMS) \& IllizeoAgent (In-House RAG Platform) [\href{https://illizeo.com/en/home/}{Live} $|$ \href{https://amanprasadoo7.github.io/blog/illizeo-agent-permission-aware-rag/}{Case Study}]}{Python, FastAPI, LangGraph, Qdrant, PostgreSQL, Redis, S3, BGE-M3, Docker}
+\begin{itemize}
+  \item Architected Illizeo, a multi-tenant HRMS with localized payroll, OAuth/SSO, role-based access control, and self-service migration workflows, enabling tenant onboarding with minimal engineering intervention.
+  \item Built IllizeoAgent, an in-house permission-aware RAG platform that enforces document-level RBAC before retrieval so unauthorized text never reaches the model.
+  \item Architected the multi-store backend, integrating relational (PostgreSQL), vector (Qdrant), object (S3), and cache/queue (Redis) layers with content hashing and idempotent re-ingestion.
+  \item Engineered the ingestion pipeline: a custom Markdown parser, a deny-by-default RBAC classifier, and a structure-aware parent/child chunker; validated on a $\sim$4M-word, 2,500-document corpus producing 38K deterministic chunks.
+  \item Implemented hybrid retrieval with BGE-M3 dense and sparse vectors, RRF fusion, Qdrant RBAC pre-filtering, crossencoder reranking, and parent-section expansion.
+  \item Implemented a LangGraph agent with query rewriting, multi-hop decomposition, citation verification, and abstention when evidence is insufficient.
+  \item Established evaluation, observability, and security gates (recall@10, faithfulness, citation validity, RBAC-leak and prompt-injection tests).
+\end{itemize}
+
+\projHeading{NeleAI: Real-Time Conversational Insurance Assistant [\href{https://www.nele.ai/en}{Live}]}{Python, FastAPI, WebSockets, LLM tool-calling, hybrid retrieval, reranking}
+\begin{itemize}
+  \item Built and shipped NeleAI, a real-time conversational insurance assistant, using FastAPI, WebSockets, LLM tool-calling, and asynchronous workflows to automate appointment scheduling and customer interactions.
+  \item Designed and implemented a RAG pipeline for insurance knowledge retrieval using structure-aware recursive chunking (600--900 tokens, 80--120 token overlap), dense + BM25 hybrid retrieval, metadata filtering, and reranking.
+  \item Built a RAG evaluation suite measuring Recall@5, nDCG@10, answer correctness, and faithfulness across representative insurance queries, enabling systematic comparison of retrieval and generation quality.
+  \item Reduced conversational response latency through token streaming, asynchronous tool execution, response caching, and lightweight model routing, improving responsiveness for real-time interactions.
+\end{itemize}
+
+\projHeading{ShafcoLink: Sales-Insights Platform}{CSV ingestion, queryable dashboards}
+\begin{itemize}
+  \item Delivered ShafcoLink, a sales-insights platform that transforms CSV inventory exports into queryable dashboards, reducing repetitive reporting work for sales and operations workflows.
+\end{itemize}
+
+\projHeading{Cross-Project Engineering}{Microsoft Presidio, Docker}
+\begin{itemize}
+  \item Implemented Microsoft Presidio-based PII detection and redaction across GenAI request paths, covering sensitive entities (names, emails, phones, locations, dates, financial IDs, IP addresses) prior to model inference.
+  \item Standardized deployment across Dockerized services using multi-stage builds, slim runtime images, dependency isolation, and layer optimization to improve deployment consistency and runtime efficiency.
+\end{itemize}
+
+\resSubheading{Kellton Tech Solutions Ltd.}{Gurugram, India}{Software Engineer}{Mar 2021 -- Dec 2022}
+\begin{itemize}
+  \item Designed relational database schemas and Eloquent ORM relationships in MySQL (data modeling), implementing server-side validation, authentication, authorization, and RBAC for sensitive organizational data.
+  \item Integrated third-party REST APIs and implemented secure request handling, error management, and data validation for external system communication in a government-sector deployment.
+  \item Delivered a full-stack HRMS for the Food Corporation of India [\href{https://www.hrmsfci.in/}{Live}] using Laravel, PHP, React, Redux, and MySQL, owning frontend development, database schema design, server-side business logic, and responsive application workflows.
+\end{itemize}
+
+%---------- ENTREPRENEURIAL EXPERIENCE ----------
+\section{Entrepreneurial Experience}
+\small
+
+\resSubheading{Trade Aura Institute}{Lucknow, India}{Founding Engineer \& Forward Deployed Engineer}{May 2026 -- Present}
+\textit{Owned end-to-end technical discovery, architecture, AI systems, quant practice tooling, internal CRM/operations, and growth engineering across taura.fyi and tradeaurainstitute.com.}
+\begin{itemize}
+  \item \textbf{AI Tutoring, Compliance Guardrails \& Quant Practice Suite (\href{https://taura.fyi}{taura.fyi}):} Built a bilingual (en/hinglish) AI trading tutor and learning platform using Next.js 15, TypeScript, PostgreSQL (Neon, 12 migrations), and Vercel AI SDK---implementing a quota-aware multi-provider fallback router (Groq, Gemini, OpenRouter, Ollama) with Postgres RPM/RPD/TPM cooldowns and a multi-layer SEBI/FEMA compliance fence (deterministic normalization, T1 LLM classification, streaming output scanning, and pedagogical reframing); shipped deterministic Quant Labs (Black-Scholes Options Lab, Indian statutory Risk Lab, Forex Position Sizing), Bar Replay with risk-gate enforcement, SM-2 Flashcards, an AI-audited Trading Journal, an IPO allotment Hub, and Forex Pulse, backed by GitHub Actions CI/CD.
+  \item \textbf{Custom CRM, Admissions \& Finance Automation (\href{https://tradeaurainstitute.com}{tradeaurainstitute.com}):} Architected an internal 37-table PostgreSQL CRM and admissions platform on Next.js 14 and Vercel Blob (presigned direct uploads)---integrating lead-funnel webhooks (first/latest-touch UTM and \texttt{fbclid} attribution), formula-safe Google Sheets sync, Meta WhatsApp Cloud API workflows, EMI installments and payment allocations, automated A4 PDF receipt generation (\texttt{pdfkit}), 3-role RBAC (\texttt{admin}, \texttt{counsellor}, \texttt{finance}), and JSON audit logging.
+  \item \textbf{Edge Document OCR, Scan Studio \& PII Redaction Pipeline [\href{https://amanprasadoo7.github.io/blog/edge-document-ocr-web-workers/}{Case Study}]:} Engineered a client-side Web Worker OCR workbench using self-hosted PP-OCRv6 ONNX models, ONNX Runtime Web (WebGPU/WASM SIMD), OpenCV.js, and PDF.js/\texttt{pdf-lib}---featuring 4-corner perspective warp, scan filters, zoomed-crop re-OCR, custom JSON schema extraction, local PII redaction (Aadhaar, PAN, phone, email, cards) on text and canvas PNGs, and automated fee-receipt reconciliation into CRM drafts.
+  \item \textbf{Technical SEO/GEO, 3D WebGL \& Growth Telemetry [\href{https://amanprasadoo7.github.io/blog/autonomous-multi-agent-seo-geo-cro/}{Case Study}]:} Shipped AI-crawler readiness (\texttt{llms.txt}, \texttt{llms-full.txt}, HTTP \texttt{Accept: text/markdown} content negotiation, IndexNow, dynamic sitemaps, and an \texttt{/admin/seo} telemetry dashboard), a dynamic festive campaign pricing/gamification engine, an 8-station 3D WebGL scroll experience (\texttt{/experience} on Three.js/R3F/GSAP with GPU-tiered quality budgets), and Vercel Analytics / Speed Insights telemetry.
+\end{itemize}
+
+%---------- OPEN SOURCE PROJECTS ----------
+\section{Open Source Projects}
+\small
+
+\projHeading{Local AI Gateway [\href{https://amanprasadoo7.github.io/blog/local-ai-gateway-semantic-routing/}{Case Study}]}{Next.js 14, React 18, TypeScript, Tailwind CSS, Radix UI, Vitest}
+\begin{itemize}
+  \item Built a responsive, real-time AI chat interface for an Ollama-powered gateway using Next.js, TypeScript, and SSE, featuring virtualized conversations, Markdown/code rendering, collapsible reasoning views, and image/PDF uploads.
+  \item Developed routing and usage observability with semantic model-routing indicators, token tracking, an interactive routing simulator, and live GPU VRAM telemetry.
+  \item Implemented model management with streaming download progress and configuration, plus validated Next.js API proxy routes with security headers; added accessible UI features and Docker support.
+\end{itemize}
+
+\projHeading{aman-llm: Multi-Provider AI CLI Assistant [\href{https://pypi.org/project/aman-llm/}{PyPI}]}{Python, Gemini, Ollama}
+\begin{itemize}
+  \item Built a Python CLI tool for AI-assisted file editing, shell command execution, and agent-based task delegation with live markdown streaming, using a custom multi-provider LLM abstraction layer instead of third-party wrapper dependencies.
+\end{itemize}
+
+%---------- CYBERSECURITY PROJECTS ----------
+\section{Cybersecurity Projects}
+\small
+
+\projHeading{Vulnerability Assessment \& Penetration Testing (VAPT)}{Kali Linux, Nmap, Bash, Linux}
+\begin{itemize}
+  \item Conducted network discovery, port scanning, service enumeration, and vulnerability assessment across a multi-host lab environment using Kali Linux, Nmap, and NSE scripts.
+  \item Automated reconnaissance and evidence collection with Bash scripting, identifying misconfigurations including insecure SMB configurations, anonymous shares, exposed services, and missing HTTP security headers.
+\end{itemize}
+
+%---------- EDUCATION ----------
+\section{Education}
+\small
+\begin{tabular*}{\textwidth}{@{}l@{\extracolsep{\fill}}r@{}}
+  \textbf{University of Petroleum and Energy Studies} -- Dehradun, India & \textit{2019 -- 2021} \\
+  Master of Technology (M.Tech), Computer Science -- AI \& ML Specialization & \\[3pt]
+  \textbf{MIT University of Meghalaya} -- Shillong, India & \textit{2015 -- 2019} \\
+  Bachelor of Technology (B.Tech), Computer Science & \\
+\end{tabular*}
+
+\end{document}
