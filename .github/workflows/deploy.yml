@@ -27,8 +27,9 @@ jobs:
 
       - name: Move compiled resume PDF to public/
         run: |
-          mv resume/Aman_Prasad_Resume.pdf public/Aman_Prasad_Resume.pdf
-          rm -f resume/*.aux resume/*.log resume/*.out resume/*.fls resume/*.fdb_latexmk
+          cp resume/Aman_Prasad_Resume.pdf public/Aman_Prasad_Resume.pdf
+          cp resume/Aman_Prasad_Resume.pdf public/Aman_Prasad_Resume_16Dec26.pdf
+          rm -f resume/Aman_Prasad_Resume.pdf resume/*.aux resume/*.log resume/*.out resume/*.fls resume/*.fdb_latexmk
 
       - name: Install, build, and upload Astro site
         uses: withastro/action@v6
