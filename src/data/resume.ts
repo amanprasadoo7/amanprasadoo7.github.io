@@ -90,7 +90,7 @@ export const PROFILE = {
   phone: '+91 88407 09472',
   linkedin: 'https://linkedin.com/in/amanprasad',
   github: 'https://github.com/amanprasadoo7',
-  resumePdf: '/Aman_Prasad_Resume_16Dec26.pdf',
+  resumePdf: '/Aman_Prasad_Resume.pdf',
   avatar: '/images/aman.jpg',
   summary:
     'Forward-deployed backend and AI solutions engineer with 5 years of experience translating ambiguous customer, operational, and regulatory requirements into production software—delivering end-to-end from discovery and data modeling to multi-system integrations and AI guardrails.',

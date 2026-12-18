@@ -19,6 +19,17 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v7
 
+      - name: Compile resume LaTeX to PDF
+        uses: xu-cheng/latex-action@v3
+        with:
+          root_file: Aman_Prasad_Resume.tex
+          working_directory: resume
+
+      - name: Move compiled resume PDF to public/
+        run: |
+          mv resume/Aman_Prasad_Resume.pdf public/Aman_Prasad_Resume.pdf
+          rm -f resume/*.aux resume/*.log resume/*.out resume/*.fls resume/*.fdb_latexmk
+
       - name: Install, build, and upload Astro site
         uses: withastro/action@v6
 
