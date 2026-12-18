@@ -21,25 +21,25 @@
 
 % Section formatting
 \titleformat{\section}
-  {\vspace{4pt}\bfseries\normalsize}
+  {\bfseries\normalsize}
   {}{0em}{\MakeUppercase}
-  [\titlerule\vspace{2pt}]
+  [\titlerule\vspace{1.5pt}]
 \titlespacing*{\section}{0pt}{4pt}{1.5pt}
 
 % Custom helpers
 \newcommand{\resSubheading}[4]{
-  \vspace{4pt}
+  \vspace{2pt}
   \begin{tabular*}{\textwidth}{@{}l@{\extracolsep{\fill}}r@{}}
     \textbf{#1} & #2 \\
     \textit{#3} & \textit{#4} \\
   \end{tabular*}
-  \vspace{2pt}
+  \vspace{0.5pt}
 }
 
 \newcommand{\projHeading}[2]{
-  \vspace{3pt}
+  \vspace{1.5pt}
   \textbf{#1} $|$ \textit{#2}
-  \vspace{1pt}
+  \vspace{0.5pt}
 }
 
 \setlist[itemize]{
@@ -53,8 +53,9 @@
 \begin{document}
 
 %---------- HEADER ----------
+\vspace{-8pt}
 \begin{center}
-  {\LARGE \textbf{Aman Prasad}} \\[4pt]
+  {\LARGE \textbf{Aman Prasad}} \\[3pt]
   \small Lucknow, Uttar Pradesh, India $|$ +91 88407 09472 $|$ \href{mailto:amanprasad5455@gmail.com}{amanprasad5455@gmail.com} \\
   \href{https://linkedin.com/in/amanprasad}{linkedin.com/in/amanprasad} $|$ \href{https://github.com/amanprasadoo7}{github.com/amanprasadoo7} $|$ \href{https://amanprasadoo7.github.io}{amanprasadoo7.github.io}
 \end{center}
@@ -68,7 +69,7 @@ Forward-deployed backend and AI solutions engineer with 5 years of experience tr
 %---------- TECHNICAL SKILLS ----------
 \section{Technical Skills}
 \small
-\begin{itemize}[leftmargin=0pt,label={},itemsep=1.2pt]
+\begin{itemize}[leftmargin=0pt,label={},itemsep=0.5pt,topsep=0.5pt]
   \item \textbf{Languages:} Python, TypeScript, JavaScript, SQL, Bash, PHP
   \item \textbf{Data \& Storage:} Graph Databases (Neo4j, Cypher), PostgreSQL (Neon), MySQL, MongoDB, Redis, DuckDB, S3/MinIO, Vector Databases (Qdrant, Milvus, ChromaDB)
   \item \textbf{Backend \& APIs:} FastAPI, Node.js, Next.js API Routes, Webhooks, Pydantic, Django, Laravel, REST \& WebSocket API design, async task queues, microservices
