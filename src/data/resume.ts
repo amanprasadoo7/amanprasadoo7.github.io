@@ -57,7 +57,7 @@ export interface EntrepreneurialVenture {
 export interface ShowcaseProject {
   id: string;
   title: string;
-  category: 'Open Source' | 'Cybersecurity';
+  category: 'Open Source';
   summary: string;
   highlights: string[];
   tech: string[];
@@ -85,7 +85,7 @@ export interface EducationItem {
 export const PROFILE = {
   name: 'Aman Prasad',
   headline: 'Forward-Deployed Backend & AI Solutions Engineer',
-  location: 'Lucknow, Uttar Pradesh, India',
+  location: 'Gurugram, Haryana, India',
   email: 'amanprasad5455@gmail.com',
   phone: '+91 88407 09472',
   linkedin: 'https://linkedin.com/in/amanprasad',
@@ -106,11 +106,11 @@ export const ENTREPRENEURIAL_VENTURE: EntrepreneurialVenture = {
   id: 'tradeaura',
   name: 'tradeAura',
   tagline: 'AI-First Financial Education, Asset Management & Digital Services Venture',
-  role: 'Co-Founder & Founding Engineer',
+  role: 'Founding Engineer / Forward-Deployed AI Engineer',
   period: 'May 2026 – Present',
   location: 'Lucknow, India',
   story:
-    'After wrapping up my tenure at Augurs Technologies, I took a deliberate 6-month sabbatical to pursue an entrepreneurial journey and build a service-and-product company from the ground up. Co-founded with my sister—who brings deep domain expertise in financial markets—tradeAura combines market education and asset management with an AI-first engineering stack, proprietary learning products, and full-cycle digital growth services, while leading a 4-developer engineering team across platform delivery.',
+    'Joined Trade Aura Institute as Founding Engineer / Forward-Deployed AI Engineer to build an AI-first financial education and digital services platform from the ground up—owning technical discovery, architecture, 37-table CRM automation, bilingual AI tutoring products, edge OCR, and full-cycle growth engineering while leading a 4-developer engineering team.',
   verticals: [
     {
       number: '01',
@@ -320,11 +320,10 @@ export const EXPERIENCES: ExperienceItem[] = [
         badge: 'Full-Stack',
         liveUrl: 'https://www.hrmsfci.in/',
         highlights: [
-          'Designed relational database schemas and Eloquent ORM relationships in MySQL with server-side validation, authentication, authorization, and RBAC for sensitive organizational data.',
-          'Integrated third-party REST APIs with secure request handling, error management, and data validation for external system communication.',
-          'Delivered full-stack workflows using Laravel, PHP, React, Redux, and MySQL.',
+          'Delivered a government-sector HRMS for the Food Corporation of India using React, Redux, MySQL, and server-side workflows, owning schema design, business logic, and responsive UI.',
+          'Modeled relational schemas with RBAC and integrated third-party REST APIs with secure request handling, validation, and error management for sensitive organizational data.',
         ],
-        tech: ['Laravel', 'PHP', 'React', 'Redux', 'MySQL', 'REST APIs', 'RBAC'],
+        tech: ['React', 'Redux', 'MySQL', 'REST APIs', 'RBAC', 'Laravel', 'PHP'],
       },
     ],
   },
@@ -362,16 +361,20 @@ export const SHOWCASE_PROJECTS: ShowcaseProject[] = [
     tech: ['Python', 'PyPI', 'Gemini', 'Ollama', 'CLI', 'Streaming'],
   },
   {
-    id: 'vapt-automation',
-    title: 'Vulnerability Assessment & Penetration Testing (VAPT)',
-    category: 'Cybersecurity',
+    id: 'nihongo-dojo',
+    title: 'Nihongo Dojo: Speaking-First Japanese Learning App',
+    category: 'Open Source',
+    featured: true,
+    externalUrl: 'https://github.com/amanprasadoo7/nihongo-dojo',
+    externalLabel: 'View on GitHub',
     summary:
-      'Automated reconnaissance and vulnerability assessment across a multi-host lab environment using Kali Linux, Nmap, NSE scripts, and Bash.',
+      'Full-stack Japanese speaking tutor (Zero → JLPT N3/N2 Business Japanese) with shadowing drills, push-to-talk WebSocket roleplay, pitch-accent contours, and FSRS-7 spaced repetition.',
     highlights: [
-      'Conducted network discovery, port scanning, service enumeration, and misconfiguration analysis.',
-      'Automated evidence collection with Bash scripts to detect insecure SMB shares, exposed services, and missing HTTP security headers.',
+      'Pipeline: Push-to-talk WebSocket audio → kotoba-whisper-v2.0-faster STT → Gemini/Groq structured JSON grammar diff → local VOICEVOX TTS voice reply (0.8x/1.0x/1.15x).',
+      'Linguistics & SRS: fugashi/UniDic Furigana and pitch-accent contour rendering, plus one-click phrase mining synced to SQLite (aiosqlite) and FSRS-7 (ts-fsrs v6).',
+      'Full-Stack & Docker: Next.js 15, React 19, TypeScript, FastAPI, and Docker Compose (GPU/CPU VOICEVOX Engine container) with 12 seeded Stage 0–1 scenarios.',
     ],
-    tech: ['Kali Linux', 'Nmap', 'NSE Scripts', 'Bash', 'Linux Security'],
+    tech: ['Next.js 15', 'TypeScript', 'FastAPI', 'Whisper STT', 'VOICEVOX TTS', 'fugashi', 'FSRS-7', 'Docker'],
   },
 ];
 
@@ -438,7 +441,6 @@ export const SKILL_CATEGORIES: SkillCategory[] = [
       'PaddleOCR (PP-OCRv6)',
       'ONNX Runtime Web (WebGPU/WASM)',
       'OpenCV.js, PDF.js & pdf-lib',
-      'Nmap / VAPT',
     ],
   },
   {

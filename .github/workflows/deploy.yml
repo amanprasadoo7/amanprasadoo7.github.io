@@ -19,17 +19,24 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v7
 
-      - name: Compile resume LaTeX to PDF
+      - name: Compile Variant A resume LaTeX to PDF
         uses: xu-cheng/latex-action@v3
         with:
           root_file: Aman_Prasad_Resume.tex
           working_directory: resume
 
-      - name: Move compiled resume PDF to public/
+      - name: Compile Variant B resume LaTeX to PDF (Full-Stack AI & Japan)
+        uses: xu-cheng/latex-action@v3
+        with:
+          root_file: Aman_Prasad_Resume_FullStack_Japan.tex
+          working_directory: resume
+
+      - name: Move compiled resume PDFs to public/
         run: |
           cp resume/Aman_Prasad_Resume.pdf public/Aman_Prasad_Resume.pdf
-          cp resume/Aman_Prasad_Resume.pdf public/Aman_Prasad_Resume_16Dec26.pdf
-          rm -f resume/Aman_Prasad_Resume.pdf resume/*.aux resume/*.log resume/*.out resume/*.fls resume/*.fdb_latexmk
+          cp resume/Aman_Prasad_Resume_FullStack_Japan.pdf public/Aman_Prasad_Resume_FullStack_Japan.pdf
+          rm -f public/Aman_Prasad_Resume_16Dec26.pdf
+          rm -f resume/Aman_Prasad_Resume.pdf resume/Aman_Prasad_Resume_FullStack_Japan.pdf resume/*.aux resume/*.log resume/*.out resume/*.fls resume/*.fdb_latexmk
 
       - name: Install, build, and upload Astro site
         uses: withastro/action@v6

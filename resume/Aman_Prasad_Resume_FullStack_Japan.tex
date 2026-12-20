@@ -1,0 +1,153 @@
+%-------------------------
+% Aman Prasad - Resume Variant B: Full-Stack AI & Japan Relocation (2-Page ATS-Friendly LaTeX)
+% Compiles cleanly with pdfLaTeX on Overleaf or TeX Live
+%------------------------
+
+\documentclass[10pt,letterpaper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[top=0.35in,bottom=0.32in,left=0.42in,right=0.42in]{geometry}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{tabularx}
+
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+
+% Section formatting
+\titleformat{\section}
+  {\bfseries\normalsize}
+  {}{0em}{\MakeUppercase}
+  [\titlerule\vspace{1.5pt}]
+\titlespacing*{\section}{0pt}{4pt}{1.5pt}
+
+% Custom helpers
+\newcommand{\resSubheading}[4]{
+  \vspace{2pt}
+  \begin{tabular*}{\textwidth}{@{}l@{\extracolsep{\fill}}r@{}}
+    \textbf{#1} & #2 \\
+    \textit{#3} & \textit{#4} \\
+  \end{tabular*}
+  \vspace{0.5pt}
+}
+
+\newcommand{\projHeading}[2]{
+  \vspace{1.5pt}
+  \textbf{#1} $|$ \textit{#2}
+  \vspace{0.5pt}
+}
+
+\setlist[itemize]{
+  leftmargin=14pt,
+  itemsep=0.5pt,
+  parsep=0pt,
+  topsep=0.5pt,
+  partopsep=0pt
+}
+
+\begin{document}
+
+%---------- HEADER ----------
+\vspace{-8pt}
+\begin{center}
+  {\LARGE \textbf{Aman Prasad}} \\[3pt]
+  \small Gurugram, Haryana, India $|$ +91 88407 09472 $|$ \href{mailto:amanprasad5455@gmail.com}{amanprasad5455@gmail.com} \\
+  \href{https://linkedin.com/in/amanprasad}{linkedin.com/in/amanprasad} $|$ \href{https://github.com/amanprasadoo7}{github.com/amanprasadoo7} $|$ \href{https://amanprasadoo7.github.io}{amanprasadoo7.github.io}
+\end{center}
+\vspace{-8pt}
+
+%---------- PROFESSIONAL SUMMARY ----------
+\section{Professional Summary}
+\small
+Full-stack AI engineer with 5 years of experience building production web platforms, complex PostgreSQL systems, containerized CI/CD deployments, and real-time voice/LLM applications using Next.js, TypeScript, React, Python, and FastAPI. Led a 4-developer engineering team and mentored 5--7 AI interns across architecture, sprint delivery, and code reviews. Architected a 37-table PostgreSQL CRM and admissions platform, a bilingual AI tutoring suite, and \textbf{Nihongo Dojo}---a speaking-first Japanese learning app (Zero to JLPT N3/N2) powered by Whisper STT (\texttt{kotoba-whisper-v2.0-faster}), VOICEVOX TTS, \texttt{fugashi}/UniDic pitch accents, and FSRS-7 spaced repetition. Open to relocation to Japan.
+
+%---------- TECHNICAL SKILLS ----------
+\section{Technical Skills}
+\small
+\begin{itemize}[leftmargin=0pt,label={},itemsep=0.5pt,topsep=0.5pt]
+  \item \textbf{Frontend \& Full-Stack:} TypeScript, Next.js (14/15 App Router), React (18/19), Tailwind CSS, Radix UI / shadcn/ui, Framer Motion, Three.js / R3F, GSAP
+  \item \textbf{Backend \& APIs:} Python, FastAPI, Node.js, Next.js API Routes, REST \& WebSocket streaming, Pydantic, Webhooks, async task queues
+  \item \textbf{Databases \& Storage:} PostgreSQL (Neon, 37-table CRM schema design), SQLite (\texttt{aiosqlite}), MySQL, MongoDB, Redis, DuckDB, Vercel Blob, S3/MinIO, Qdrant
+  \item \textbf{Infrastructure \& DevOps:} Docker (multi-stage builds, Docker Compose), GitHub Actions CI/CD, Linux, Git, Vercel, Fly.io, Prometheus/Grafana
+  \item \textbf{GenAI, RAG \& Speech:} Vercel AI SDK, LangGraph, LangChain, multi-provider LLM routing (Gemini, Groq, OpenRouter, Ollama), Whisper STT (\texttt{kotoba-whisper-v2.0-faster}), VOICEVOX TTS, Edge TTS, \texttt{fugashi}/UniDic, FSRS-7 (\texttt{ts-fsrs}), BGE-M3
+  \item \textbf{Edge AI \& Security:} PaddleOCR (PP-OCRv6), ONNX Runtime Web (WebGPU/WASM SIMD), OpenCV.js, PDF.js/\texttt{pdf-lib}, RBAC, OAuth/SSO, Microsoft Presidio PII redaction
+  \item \textbf{Secondary:} PHP, Laravel
+\end{itemize}
+
+%---------- PROFESSIONAL EXPERIENCE ----------
+\section{Professional Experience}
+\small
+
+\resSubheading{Trade Aura Institute}{Lucknow, India}{Founding Engineer / Forward-Deployed AI Engineer}{May 2026 -- Present}
+\textit{Owned end-to-end full-stack architecture, 37-table PostgreSQL CRM, CI/CD, AI tutoring products, and edge document systems across tradeaurainstitute.com and taura.fyi.}
+\begin{itemize}
+  \item \textbf{Custom 37-Table PostgreSQL CRM, Admissions \& Finance Platform (\href{https://tradeaurainstitute.com}{tradeaurainstitute.com}):} Architected an internal CRM and admissions platform on Next.js 14 (App Router), TypeScript, PostgreSQL, and Vercel Blob (presigned direct uploads)---integrating lead-funnel webhooks (first/latest-touch UTM and \texttt{fbclid} attribution), formula-safe Google Sheets sync, Meta WhatsApp Cloud API workflows, EMI installments and payment allocations, automated A4 PDF receipt generation (\texttt{pdfkit}), 3-role RBAC (\texttt{admin}, \texttt{counsellor}, \texttt{finance}) with Edge Web Crypto session verification, and JSON audit logging.
+  \item \textbf{AI Tutoring, Compliance Guardrails \& Quant Practice Suite (\href{https://taura.fyi}{taura.fyi}):} Shipped a bilingual (en/hinglish) AI trading tutor on Next.js 15, React 19, TypeScript, Neon PostgreSQL (12 migrations), Vercel AI SDK, and GitHub Actions CI/CD---with a quota-aware multi-provider fallback router (Groq, Gemini, OpenRouter, Ollama), Postgres RPM/RPD/TPM cooldowns, a multi-layer SEBI/FEMA compliance fence, deterministic Quant Labs (Black-Scholes, Risk Lab, Forex Sizing), Bar Replay, SM-2 Flashcards, and an AI-audited Trading Journal.
+  \item \textbf{Edge Document OCR, Scan Studio \& PII Redaction Pipeline [\href{https://amanprasadoo7.github.io/blog/edge-document-ocr-web-workers/}{Case Study}]:} Engineered a client-side Web Worker OCR workbench using self-hosted PP-OCRv6 ONNX models, ONNX Runtime Web (WebGPU/WASM SIMD), OpenCV.js, and PDF.js/\texttt{pdf-lib}---featuring 4-corner perspective warp, scan filters, zoomed-crop re-OCR, custom JSON schema extraction, local PII redaction on text and canvas PNGs, and automated fee-receipt reconciliation into CRM drafts.
+  \item \textbf{Technical SEO/GEO, 3D WebGL \& Growth Telemetry [\href{https://amanprasadoo7.github.io/blog/autonomous-multi-agent-seo-geo-cro/}{Case Study}]:} Delivered AI-crawler readiness (\texttt{llms.txt}, \texttt{llms-full.txt}, HTTP \texttt{Accept: text/markdown} content negotiation, IndexNow, dynamic sitemaps, \texttt{/admin/seo} dashboard), a festive campaign pricing engine, an 8-station 3D WebGL scroll experience (Three.js/R3F/GSAP with GPU-tiered budgets), and Vercel Analytics / Speed Insights.
+\end{itemize}
+
+\resSubheading{Augurs Technologies}{Lucknow, India}{Senior Software Engineer -- Python}{Dec 2023 -- May 2026}
+\begin{itemize}
+  \item \textbf{Led a 4-developer engineering team and mentored 5--7 AI interns} across system architecture, code reviews, RAG pipelines, sprint planning, and production delivery.
+\end{itemize}
+
+\projHeading{Illizeo (Multi-Tenant HRMS) \& IllizeoAgent (In-House RAG Platform) [\href{https://illizeo.com/en/home/}{Live} $|$ \href{https://amanprasadoo7.github.io/blog/illizeo-agent-permission-aware-rag/}{Case Study}]}{Python, FastAPI, LangGraph, Qdrant, PostgreSQL, Redis, S3, Docker}
+\begin{itemize}
+  \item Architected Illizeo, a multi-tenant HRMS with localized payroll, OAuth/SSO, RBAC, and self-service migration workflows, alongside IllizeoAgent---a deny-by-default permission-aware RAG platform integrating PostgreSQL, Qdrant, S3, and Redis with idempotent re-ingestion.
+  \item Validated ingestion on a $\sim$4M-word, 2,500-document corpus (38K deterministic chunks) with BGE-M3 dense/sparse hybrid retrieval, RRF fusion, Qdrant RBAC pre-filtering, crossencoder reranking, LangGraph query rewriting/abstention, and RBAC-leak evaluation gates.
+\end{itemize}
+
+\projHeading{NeleAI: Real-Time Conversational Insurance Assistant [\href{https://www.nele.ai/en}{Live}]}{Python, FastAPI, WebSockets, Hybrid RAG, Tool Calling}
+\begin{itemize}
+  \item Built a real-time conversational assistant using FastAPI, WebSockets, LLM tool-calling, and async workflows; designed hybrid retrieval (dense + BM25, reranking) with a RAGAS/Recall@5/nDCG@10 evaluation suite and token-streaming latency optimizations.
+\end{itemize}
+
+\projHeading{Docker Standardization \& Cross-Project Security}{Docker, Multi-Stage Builds, Microsoft Presidio}
+\begin{itemize}
+  \item Standardized containerized deployments across microservices using Docker multi-stage builds, slim runtime images, dependency isolation, and layer caching; added Microsoft Presidio PII detection and redaction across GenAI request paths.
+\end{itemize}
+
+\resSubheading{Kellton Tech Solutions Ltd.}{Gurugram, India}{Software Engineer}{Mar 2021 -- Dec 2022}
+\begin{itemize}
+  \item Delivered a government-sector HRMS for the Food Corporation of India [\href{https://www.hrmsfci.in/}{Live}] using React, Redux, MySQL, and server-side workflows, owning schema design, business logic, and responsive UI.
+  \item Modeled relational schemas with RBAC and integrated third-party REST APIs with secure request handling, validation, and error management for sensitive organizational data.
+\end{itemize}
+
+%---------- FEATURED FULL-STACK & AI PROJECTS ----------
+\section{Featured Full-Stack \& AI Projects}
+\small
+
+\projHeading{Nihongo Dojo: Speaking-First Japanese Learning App (Zero $\rightarrow$ JLPT N3/N2) [\href{https://github.com/amanprasadoo7/nihongo-dojo}{GitHub}]}{Next.js 15, TypeScript, FastAPI, Whisper STT, VOICEVOX TTS, Docker}
+\begin{itemize}
+  \item Built a full-stack Japanese speaking tutor using Next.js 15, React 19, TypeScript, Tailwind CSS, FastAPI, and Docker Compose (GPU/CPU VOICEVOX Engine container) targeting business Japanese (12 seeded Stage 0--1 scenarios).
+  \item Engineered a push-to-talk WebSocket roleplay pipeline streaming audio to \texttt{kotoba-whisper-v2.0-faster} (Whisper STT) $\rightarrow$ Gemini/Groq structured JSON grammar diff and mistake injection $\rightarrow$ local \textbf{VOICEVOX TTS} voice replies with speed control (\texttt{0.8x/1.0x/1.15x}).
+  \item Added shadowing drills with \texttt{fugashi}/UniDic Furigana and pitch-accent contour rendering, plus one-click phrase mining synced to SQLite (\texttt{aiosqlite}) and \textbf{FSRS-7 (\texttt{ts-fsrs} v6)} spaced repetition.
+\end{itemize}
+
+\projHeading{Local AI Gateway (Backend + Next.js Frontend) [\href{https://github.com/amanprasadoo7/local-ai-gateway}{GitHub} $|$ \href{https://amanprasadoo7.github.io/blog/local-ai-gateway-semantic-routing/}{Case Study}]}{Next.js 14, TypeScript, FastAPI, Ollama, MongoDB, Docker}
+\begin{itemize}
+  \item Built an OpenAI-compatible local inference gateway and streaming Next.js 14 chat UI with two-phase semantic routing (\texttt{nomic-embed-text} + constrained JSON fallback), vision routing, LRU GPU VRAM eviction, Prometheus/Grafana monitoring, and Docker support.
+\end{itemize}
+
+\projHeading{aman-llm: Multi-Provider AI CLI Assistant [\href{https://pypi.org/project/aman-llm/}{PyPI}]}{Python, Gemini, Ollama}
+\begin{itemize}
+  \item Published a Python CLI assistant on PyPI for AI-assisted file editing, shell execution, and delegated sub-tasks with live markdown streaming via a custom zero-wrapper multi-provider LLM layer.
+\end{itemize}
+
+%---------- EDUCATION ----------
+\section{Education}
+\small
+\begin{tabular*}{\textwidth}{@{}l@{\extracolsep{\fill}}r@{}}
+  \textbf{University of Petroleum and Energy Studies} -- Dehradun, India & \textit{2019 -- 2021} \\
+  Master of Technology (M.Tech), Computer Science -- AI \& ML Specialization & \\[3pt]
+  \textbf{MIT University of Meghalaya} -- Shillong, India & \textit{2015 -- 2019} \\
+  Bachelor of Technology (B.Tech), Computer Science & \\
+\end{tabular*}
+
+\end{document}
