@@ -5,11 +5,13 @@ import { PROFILE } from '../data/resume';
 interface Props {
   title?: string;
   description?: string;
+  noindex?: boolean;
 }
 
 const {
   title = `${PROFILE.name} — ${PROFILE.headline}`,
   description = PROFILE.summary,
+  noindex = false,
 } = Astro.props;
 ---
 <!doctype html>
@@ -22,6 +24,7 @@ const {
     <meta name="generator" content={Astro.generator} />
     <title>{title}</title>
     <meta name="description" content={description} />
+    {noindex && <meta name="robots" content="noindex, nofollow" />}
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link

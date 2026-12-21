@@ -104,10 +104,10 @@ export const PROFILE = {
 
 export const ENTREPRENEURIAL_VENTURE: EntrepreneurialVenture = {
   id: 'tradeaura',
-  name: 'tradeAura',
+  name: 'Trade Aura',
   tagline: 'AI-First Financial Education, Asset Management & Digital Services Venture',
   role: 'Founding Engineer / Forward-Deployed AI Engineer',
-  period: 'May 2026 – Present',
+  period: 'May 2026 – Dec 2026',
   location: 'Lucknow, India',
   story:
     'Joined Trade Aura Institute as Founding Engineer / Forward-Deployed AI Engineer to build an AI-first financial education and digital services platform from the ground up—owning technical discovery, architecture, 37-table CRM automation, bilingual AI tutoring products, edge OCR, and full-cycle growth engineering while leading a 4-developer engineering team.',

@@ -1,0 +1,547 @@
+---
+import fs from 'node:fs';
+import path from 'node:path';
+import Layout from '../layouts/Layout.astro';
+import { PROFILE } from '../data/resume';
+
+interface ResumeEntry {
+  id: string;
+  label: string;
+  subtitle: string;
+  pdfName: string | null;
+  pdfHref: string | null;
+  pdfSizeKb: number | null;
+  pdfUpdated: string | null;
+  texName: string | null;
+  texSizeKb: number | null;
+  texUpdated: string | null;
+  texLines: number;
+  texContent: string;
+  searchText: string;
+  isDefault: boolean;
+}
+
+const rootDir = process.cwd();
+const publicDir = path.join(rootDir, 'public');
+const resumeDir = path.join(rootDir, 'resume');
+
+const pdfFiles = fs.existsSync(publicDir)
+  ? fs.readdirSync(publicDir).filter((f) => f.toLowerCase().endsWith('.pdf'))
+  : [];
+
+const texFiles = fs.existsSync(resumeDir)
+  ? fs.readdirSync(resumeDir).filter((f) => f.toLowerCase().endsWith('.tex'))
+  : [];
+
+const baseNames = Array.from(
+  new Set([
+    ...pdfFiles.map((f) => f.replace(/\.pdf$/i, '')),
+    ...texFiles.map((f) => f.replace(/\.tex$/i, '')),
+  ])
+);
+
+const formatDate = (date: Date) =>
+  date.toLocaleDateString('en-IN', {
+    day: '2-digit',
+    month: 'short',
+    year: 'numeric',
+  });
+
+const humanizeName = (base: string): { label: string; subtitle: string } => {
+  if (base === 'Aman_Prasad_Resume') {
+    return {
+      label: 'AI Systems & Backend',
+      subtitle: 'Primary default resume · Variant A',
+    };
+  }
+  const stripped = base
+    .replace(/^Aman_Prasad_Resume[_-]?/i, '')
+    .replace(/[_-]+/g, ' ')
+    .trim();
+  if (!stripped) {
+    return {
+      label: base.replace(/[_-]+/g, ' '),
+      subtitle: 'Tailored resume variant',
+    };
+  }
+  return {
+    label: stripped.replace(/\bJapan\b/i, 'Japan Relocation').replace(/\bFullStack\b/i, 'Full-Stack'),
+    subtitle: 'Tailored resume variant',
+  };
+};
+
+const entries: ResumeEntry[] = baseNames
+  .map((base) => {
+    const pdfName = pdfFiles.find((f) => f.replace(/\.pdf$/i, '') === base) ?? null;
+    const texName = texFiles.find((f) => f.replace(/\.tex$/i, '') === base) ?? null;
+
+    const pdfStat = pdfName ? fs.statSync(path.join(publicDir, pdfName)) : null;
+    const texPath = texName ? path.join(resumeDir, texName) : null;
+    const texStat = texPath ? fs.statSync(texPath) : null;
+    const texContent = texPath ? fs.readFileSync(texPath, 'utf-8') : '';
+
+    const { label, subtitle } = humanizeName(base);
+
+    const commentMatch = texContent.match(/%\s*Aman Prasad\s*-\s*Resume\s*(?:Variant\s+[A-Z]:\s*)?([^\n(]+)/i);
+    const derivedSubtitle =
+      base === 'Aman_Prasad_Resume'
+        ? 'Primary default resume · Variant A (AI Systems & Backend)'
+        : commentMatch
+          ? `Tailored resume · ${commentMatch[1].trim()}`
+          : subtitle;
+
+    return {
+      id: base,
+      label,
+      subtitle: derivedSubtitle,
+      pdfName,
+      pdfHref: pdfName ? `/${pdfName}` : null,
+      pdfSizeKb: pdfStat ? Math.max(1, Math.round(pdfStat.size / 1024)) : null,
+      pdfUpdated: pdfStat ? formatDate(pdfStat.mtime) : null,
+      texName,
+      texSizeKb: texStat ? Math.max(1, Math.round(texStat.size / 1024)) : null,
+      texUpdated: texStat ? formatDate(texStat.mtime) : null,
+      texLines: texContent ? texContent.split(/\r?\n/).length : 0,
+      texContent,
+      searchText: `${base} ${label} ${derivedSubtitle} ${texContent.slice(0, 3000)}`.toLowerCase(),
+      isDefault: `/${pdfName}` === PROFILE.resumePdf,
+    };
+  })
+  .sort((a, b) => {
+    if (a.isDefault !== b.isDefault) return a.isDefault ? -1 : 1;
+    return a.label.localeCompare(b.label);
+  });
+
+const totalPdfs = entries.filter((e) => e.pdfName).length;
+const totalTex = entries.filter((e) => e.texName).length;
+const repoTexBase = 'https://github.com/amanprasadoo7/amanprasadoo7.github.io/blob/master/resume';
+const siteOrigin = 'https://amanprasadoo7.github.io';
+---
+
+<Layout
+  title={`Resume Vault — ${PROFILE.name}`}
+  description="Unlisted resume index for viewing and downloading tailored PDF resumes and LaTeX source files."
+  noindex={true}
+>
+  <section class="mx-auto max-w-5xl px-6 py-12">
+    <!-- Header -->
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+      <div>
+        <div class="inline-flex items-center gap-2 rounded-full border border-amber-500/30 bg-amber-500/10 px-3 py-1 text-[11px] font-mono font-medium text-amber-700 dark:text-amber-300">
+          <span class="h-1.5 w-1.5 rounded-full bg-amber-500"></span>
+          Unlisted · noindex · excluded from sitemap
+        </div>
+        <h1 class="mt-3 font-display text-3xl sm:text-4xl font-bold tracking-tight text-zinc-950 dark:text-zinc-50">
+          Resume Vault
+        </h1>
+        <p class="mt-2 max-w-2xl text-sm sm:text-base text-zinc-600 dark:text-zinc-400">
+          Auto-indexed directly from <code class="font-mono text-xs px-1.5 py-0.5 rounded bg-zinc-200/70 dark:bg-zinc-800">public/*.pdf</code> and <code class="font-mono text-xs px-1.5 py-0.5 rounded bg-zinc-200/70 dark:bg-zinc-800">resume/*.tex</code> at build time. Preview PDFs inline, download variants, copy shareable links, or inspect the raw LaTeX source.
+        </p>
+      </div>
+
+      <a
+        href="/"
+        class="inline-flex items-center gap-1.5 self-start md:self-auto rounded-lg border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 px-3.5 py-2 text-xs font-medium text-zinc-700 dark:text-zinc-300 hover:border-cyan-500/50 hover:text-cyan-600 dark:hover:text-cyan-400 transition-colors"
+      >
+        ← Back to portfolio
+      </a>
+    </div>
+
+    <!-- Stats + Search Toolbar -->
+    <div class="mt-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4 rounded-2xl border border-zinc-200/90 dark:border-zinc-800 bg-white/80 dark:bg-zinc-900/60 p-4 backdrop-blur-sm">
+      <div class="flex flex-wrap items-center gap-5 text-xs font-mono">
+        <div>
+          <span class="text-zinc-500 dark:text-zinc-400">Variants:</span>
+          <span class="ml-1.5 font-semibold text-zinc-950 dark:text-zinc-50">{entries.length}</span>
+        </div>
+        <div>
+          <span class="text-zinc-500 dark:text-zinc-400">PDFs:</span>
+          <span class="ml-1.5 font-semibold text-emerald-600 dark:text-emerald-400">{totalPdfs}</span>
+        </div>
+        <div>
+          <span class="text-zinc-500 dark:text-zinc-400">LaTeX:</span>
+          <span class="ml-1.5 font-semibold text-cyan-600 dark:text-cyan-400">{totalTex}</span>
+        </div>
+      </div>
+
+      <div class="relative w-full sm:w-72">
+        <svg class="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-zinc-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <input
+          id="resume-search"
+          type="search"
+          placeholder="Filter variants or skills…"
+          aria-label="Filter resumes"
+          class="w-full rounded-lg border border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-950 pl-9 pr-3 py-1.5 text-xs text-zinc-900 dark:text-zinc-100 placeholder:text-zinc-400 focus:outline-none focus:ring-2 focus:ring-cyan-500/40"
+        />
+      </div>
+    </div>
+
+    <!-- Resume Cards -->
+    <div id="resume-list" class="mt-6 grid grid-cols-1 gap-5">
+      {entries.map((entry) => (
+        <article
+          data-resume-card
+          data-search={entry.searchText}
+          class="rounded-2xl border border-zinc-200/90 dark:border-zinc-800 bg-white/90 dark:bg-zinc-900/70 p-6 shadow-xs transition-colors hover:border-cyan-500/40"
+        >
+          <div class="flex flex-col lg:flex-row lg:items-start justify-between gap-4">
+            <div class="min-w-0">
+              <div class="flex flex-wrap items-center gap-2">
+                <h2 class="font-display text-xl font-bold tracking-tight text-zinc-950 dark:text-zinc-50">
+                  {entry.label}
+                </h2>
+                {entry.isDefault && (
+                  <span class="inline-flex items-center rounded-full bg-cyan-500/10 border border-cyan-500/30 px-2.5 py-0.5 text-[11px] font-mono font-medium text-cyan-700 dark:text-cyan-300">
+                    Default
+                  </span>
+                )}
+                {entry.pdfName ? (
+                  <span class="inline-flex items-center rounded-full bg-emerald-500/10 border border-emerald-500/25 px-2 py-0.5 text-[11px] font-mono text-emerald-700 dark:text-emerald-400">
+                    PDF ready
+                  </span>
+                ) : (
+                  <span class="inline-flex items-center rounded-full bg-amber-500/10 border border-amber-500/25 px-2 py-0.5 text-[11px] font-mono text-amber-700 dark:text-amber-300">
+                    Source only
+                  </span>
+                )}
+              </div>
+
+              <p class="mt-1 text-sm text-zinc-600 dark:text-zinc-400">{entry.subtitle}</p>
+
+              <div class="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-xs font-mono text-zinc-500 dark:text-zinc-400">
+                {entry.pdfName && (
+                  <span>
+                    <strong class="text-zinc-700 dark:text-zinc-300">PDF:</strong> {entry.pdfName} ({entry.pdfSizeKb} KB · {entry.pdfUpdated})
+                  </span>
+                )}
+                {entry.texName && (
+                  <span>
+                    <strong class="text-zinc-700 dark:text-zinc-300">TeX:</strong> {entry.texName} ({entry.texLines} lines · {entry.texSizeKb} KB)
+                  </span>
+                )}
+              </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="flex flex-wrap items-center gap-2 shrink-0">
+              {entry.pdfHref && (
+                <>
+                  <button
+                    type="button"
+                    data-preview-pdf={entry.pdfHref}
+                    data-preview-title={`${entry.label} (${entry.pdfName})`}
+                    class="inline-flex items-center gap-1.5 rounded-lg bg-zinc-900 dark:bg-zinc-100 px-3.5 py-2 text-xs font-semibold text-zinc-50 dark:text-zinc-950 hover:bg-zinc-800 dark:hover:bg-zinc-200 transition-colors cursor-pointer"
+                  >
+                    <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+                    <span>Preview PDF</span>
+                  </button>
+                  <a
+                    href={entry.pdfHref}
+                    download={entry.pdfName}
+                    class="inline-flex items-center gap-1.5 rounded-lg border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-950 px-3.5 py-2 text-xs font-semibold text-zinc-800 dark:text-zinc-200 hover:border-cyan-500/50 hover:text-cyan-600 dark:hover:text-cyan-400 transition-colors"
+                  >
+                    <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
+                    <span>Download PDF</span>
+                  </a>
+                  <button
+                    type="button"
+                    data-copy-text={`${siteOrigin}${entry.pdfHref}`}
+                    class="inline-flex items-center gap-1.5 rounded-lg border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-950 px-3 py-2 text-xs font-medium text-zinc-700 dark:text-zinc-300 hover:border-zinc-400 dark:hover:border-zinc-500 transition-colors cursor-pointer"
+                  >
+                    <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+                    <span>Copy Link</span>
+                  </button>
+                </>
+              )}
+
+              {entry.texName && (
+                <>
+                  <button
+                    type="button"
+                    data-view-tex={entry.id}
+                    class="inline-flex items-center gap-1.5 rounded-lg border border-cyan-500/30 bg-cyan-500/10 px-3 py-2 text-xs font-semibold text-cyan-700 dark:text-cyan-300 hover:bg-cyan-500/20 transition-colors cursor-pointer"
+                  >
+                    <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+                    <span>View LaTeX</span>
+                  </button>
+                  <button
+                    type="button"
+                    data-download-tex={entry.id}
+                    data-tex-filename={entry.texName}
+                    class="inline-flex items-center gap-1.5 rounded-lg border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-950 px-3 py-2 text-xs font-medium text-zinc-700 dark:text-zinc-300 hover:border-zinc-400 dark:hover:border-zinc-500 transition-colors cursor-pointer"
+                  >
+                    <span>.tex</span>
+                  </button>
+                  <a
+                    href={`${repoTexBase}/${entry.texName}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="inline-flex items-center gap-1 rounded-lg border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-950 px-3 py-2 text-xs font-medium text-zinc-700 dark:text-zinc-300 hover:border-zinc-400 dark:hover:border-zinc-500 transition-colors"
+                  >
+                    <span>GitHub ↗</span>
+                  </a>
+                </>
+              )}
+            </div>
+          </div>
+
+          {entry.texName && (
+            <template id={`tex-source-${entry.id}`} data-filename={entry.texName} data-label={entry.label}>
+              {entry.texContent}
+            </template>
+          )}
+        </article>
+      ))}
+    </div>
+
+    <p id="resume-empty" class="mt-8 hidden text-center text-sm text-zinc-500 dark:text-zinc-400">
+      No resume variants match your filter.
+    </p>
+  </section>
+
+  <!-- Inline PDF Preview Modal -->
+  <div
+    id="pdf-modal"
+    class="fixed inset-0 z-50 hidden items-center justify-center bg-zinc-950/80 p-4 backdrop-blur-sm"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="pdf-modal-title"
+  >
+    <div class="flex h-[90vh] w-full max-w-5xl flex-col overflow-hidden rounded-2xl border border-zinc-700 bg-zinc-900 shadow-2xl">
+      <div class="flex items-center justify-between border-b border-zinc-800 px-5 py-3">
+        <h3 id="pdf-modal-title" class="truncate font-mono text-xs sm:text-sm text-zinc-100"></h3>
+        <div class="flex items-center gap-2 shrink-0">
+          <a
+            id="pdf-modal-open"
+            href="#"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="rounded-lg border border-zinc-700 px-3 py-1.5 text-xs font-medium text-zinc-200 hover:border-zinc-500 transition-colors"
+          >
+            Open Tab ↗
+          </a>
+          <a
+            id="pdf-modal-download"
+            href="#"
+            download
+            class="rounded-lg bg-cyan-500 px-3 py-1.5 text-xs font-semibold text-zinc-950 hover:bg-cyan-400 transition-colors"
+          >
+            Download
+          </a>
+          <button
+            type="button"
+            data-close-modal="pdf-modal"
+            aria-label="Close PDF preview"
+            class="rounded-lg border border-zinc-700 px-2.5 py-1.5 text-xs text-zinc-300 hover:bg-zinc-800 cursor-pointer"
+          >
+            ✕
+          </button>
+        </div>
+      </div>
+      <iframe id="pdf-modal-frame" src="about:blank" class="h-full w-full bg-zinc-950" title="PDF Preview"></iframe>
+    </div>
+  </div>
+
+  <!-- LaTeX Source Viewer Modal -->
+  <div
+    id="tex-modal"
+    class="fixed inset-0 z-50 hidden items-center justify-center bg-zinc-950/80 p-4 backdrop-blur-sm"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="tex-modal-title"
+  >
+    <div class="flex h-[90vh] w-full max-w-5xl flex-col overflow-hidden rounded-2xl border border-zinc-700 bg-zinc-900 shadow-2xl">
+      <div class="flex flex-wrap items-center justify-between gap-2 border-b border-zinc-800 px-5 py-3">
+        <h3 id="tex-modal-title" class="truncate font-mono text-xs sm:text-sm text-zinc-100"></h3>
+        <div class="flex flex-wrap items-center gap-2 shrink-0">
+          <button
+            type="button"
+            id="tex-modal-copy"
+            class="rounded-lg bg-cyan-500 px-3 py-1.5 text-xs font-semibold text-zinc-950 hover:bg-cyan-400 transition-colors cursor-pointer"
+          >
+            Copy LaTeX
+          </button>
+          <button
+            type="button"
+            id="tex-modal-download"
+            class="rounded-lg border border-zinc-700 px-3 py-1.5 text-xs font-medium text-zinc-200 hover:border-zinc-500 transition-colors cursor-pointer"
+          >
+            Download .tex
+          </button>
+          <button
+            type="button"
+            data-close-modal="tex-modal"
+            aria-label="Close LaTeX viewer"
+            class="rounded-lg border border-zinc-700 px-2.5 py-1.5 text-xs text-zinc-300 hover:bg-zinc-800 cursor-pointer"
+          >
+            ✕
+          </button>
+        </div>
+      </div>
+      <div class="flex-1 overflow-auto bg-zinc-950 p-4 sm:p-5">
+        <pre class="m-0 font-mono text-xs leading-relaxed text-zinc-200"><code id="tex-modal-code"></code></pre>
+      </div>
+    </div>
+  </div>
+</Layout>
+
+<script>
+  const searchInput = document.getElementById('resume-search') as HTMLInputElement | null;
+  const cards = Array.from(document.querySelectorAll<HTMLElement>('[data-resume-card]'));
+  const emptyMsg = document.getElementById('resume-empty');
+
+  searchInput?.addEventListener('input', () => {
+    const q = searchInput.value.trim().toLowerCase();
+    let visible = 0;
+    for (const card of cards) {
+      const match = !q || (card.dataset.search ?? '').includes(q);
+      card.classList.toggle('hidden', !match);
+      if (match) visible += 1;
+    }
+    emptyMsg?.classList.toggle('hidden', visible > 0);
+  });
+
+  const flashLabel = (btn: HTMLButtonElement, tempText: string) => {
+    const original = btn.innerHTML;
+    btn.textContent = tempText;
+    setTimeout(() => {
+      btn.innerHTML = original;
+    }, 1500);
+  };
+
+  document.querySelectorAll<HTMLButtonElement>('[data-copy-text]').forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      const text = btn.dataset.copyText ?? '';
+      try {
+        await navigator.clipboard.writeText(text);
+        flashLabel(btn, 'Copied!');
+      } catch {
+        flashLabel(btn, 'Failed');
+      }
+    });
+  });
+
+  const triggerTexDownload = (filename: string, content: string) => {
+    const blob = new Blob([content], { type: 'application/x-tex;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    URL.revokeObjectURL(url);
+  };
+
+  const getTexTemplate = (id: string) => {
+    const tpl = document.getElementById(`tex-source-${id}`) as HTMLTemplateElement | null;
+    if (!tpl) return null;
+    return {
+      filename: tpl.dataset.filename ?? `${id}.tex`,
+      label: tpl.dataset.label ?? id,
+      content: tpl.content.textContent ?? '',
+    };
+  };
+
+  document.querySelectorAll<HTMLButtonElement>('[data-download-tex]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const id = btn.dataset.downloadTex ?? '';
+      const data = getTexTemplate(id);
+      if (data) triggerTexDownload(data.filename, data.content);
+    });
+  });
+
+  const openModal = (id: string) => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.classList.remove('hidden');
+    el.classList.add('flex');
+    document.body.style.overflow = 'hidden';
+  };
+
+  const closeModal = (id: string) => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.classList.add('hidden');
+    el.classList.remove('flex');
+    document.body.style.overflow = '';
+    if (id === 'pdf-modal') {
+      const frame = document.getElementById('pdf-modal-frame') as HTMLIFrameElement | null;
+      if (frame) frame.src = 'about:blank';
+    }
+  };
+
+  document.querySelectorAll<HTMLButtonElement>('[data-close-modal]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const target = btn.dataset.closeModal;
+      if (target) closeModal(target);
+    });
+  });
+
+  ['pdf-modal', 'tex-modal'].forEach((id) => {
+    const modal = document.getElementById(id);
+    modal?.addEventListener('click', (e) => {
+      if (e.target === modal) closeModal(id);
+    });
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      closeModal('pdf-modal');
+      closeModal('tex-modal');
+    }
+  });
+
+  document.querySelectorAll<HTMLButtonElement>('[data-preview-pdf]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const href = btn.dataset.previewPdf ?? '';
+      const title = btn.dataset.previewTitle ?? 'PDF Preview';
+      const titleEl = document.getElementById('pdf-modal-title');
+      const frame = document.getElementById('pdf-modal-frame') as HTMLIFrameElement | null;
+      const openLink = document.getElementById('pdf-modal-open') as HTMLAnchorElement | null;
+      const dlLink = document.getElementById('pdf-modal-download') as HTMLAnchorElement | null;
+
+      if (titleEl) titleEl.textContent = title;
+      if (frame) frame.src = `${href}#view=FitH`;
+      if (openLink) openLink.href = href;
+      if (dlLink) {
+        dlLink.href = href;
+        dlLink.setAttribute('download', href.replace(/^\//, ''));
+      }
+      openModal('pdf-modal');
+    });
+  });
+
+  let activeTex: { filename: string; content: string } | null = null;
+
+  document.querySelectorAll<HTMLButtonElement>('[data-view-tex]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const id = btn.dataset.viewTex ?? '';
+      const data = getTexTemplate(id);
+      if (!data) return;
+      activeTex = { filename: data.filename, content: data.content };
+
+      const titleEl = document.getElementById('tex-modal-title');
+      const codeEl = document.getElementById('tex-modal-code');
+      if (titleEl) titleEl.textContent = `${data.label} — ${data.filename}`;
+      if (codeEl) codeEl.textContent = data.content;
+      openModal('tex-modal');
+    });
+  });
+
+  const texCopyBtn = document.getElementById('tex-modal-copy') as HTMLButtonElement | null;
+  texCopyBtn?.addEventListener('click', async () => {
+    if (!activeTex) return;
+    try {
+      await navigator.clipboard.writeText(activeTex.content);
+      flashLabel(texCopyBtn, 'Copied!');
+    } catch {
+      flashLabel(texCopyBtn, 'Failed');
+    }
+  });
+
+  const texDownloadBtn = document.getElementById('tex-modal-download') as HTMLButtonElement | null;
+  texDownloadBtn?.addEventListener('click', () => {
+    if (activeTex) triggerTexDownload(activeTex.filename, activeTex.content);
+  });
+</script>
