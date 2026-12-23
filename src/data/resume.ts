@@ -84,7 +84,7 @@ export interface EducationItem {
 
 export const PROFILE = {
   name: 'Aman Prasad',
-  headline: 'Forward-Deployed Backend & AI Solutions Engineer',
+  headline: 'AI Solutions & Full-Stack Engineer',
   location: 'Gurugram, Haryana, India',
   email: 'amanprasad5455@gmail.com',
   phone: '+91 88407 09472',
@@ -93,7 +93,7 @@ export const PROFILE = {
   resumePdf: '/Aman_Prasad_Resume.pdf',
   avatar: '/images/aman.jpg',
   summary:
-    'Forward-deployed backend and AI solutions engineer with 5 years of experience translating ambiguous customer, operational, and regulatory requirements into production software—delivering end-to-end from discovery and data modeling to multi-system integrations and AI guardrails.',
+    'Backend and AI solutions engineer with 5 years of experience operating in a forward-deployed capacity—translating ambiguous customer, operational, and regulatory requirements into production software, delivering end-to-end from discovery and data modeling to multi-system integrations and AI guardrails.',
   metrics: [
     { value: '5+', label: 'Years Production Engineering' },
     { value: '38K+', label: 'Deterministic RAG Chunks' },
@@ -106,11 +106,11 @@ export const ENTREPRENEURIAL_VENTURE: EntrepreneurialVenture = {
   id: 'tradeaura',
   name: 'Trade Aura',
   tagline: 'AI-First Financial Education, Asset Management & Digital Services Venture',
-  role: 'Founding Engineer / Forward-Deployed AI Engineer',
+  role: 'Founding Engineer — AI Solutions & Full-Stack',
   period: 'May 2026 – Dec 2026',
   location: 'Lucknow, India',
   story:
-    'Joined Trade Aura Institute as Founding Engineer / Forward-Deployed AI Engineer to build an AI-first financial education and digital services platform from the ground up—owning technical discovery, architecture, 37-table CRM automation, bilingual AI tutoring products, edge OCR, and full-cycle growth engineering while leading a 4-developer engineering team.',
+    'Joined Trade Aura as Founding Engineer (AI Solutions & Full-Stack) to build an AI-first financial education and digital services platform from the ground up—owning technical discovery, architecture, 37-table CRM automation, bilingual AI tutoring products, edge OCR, and full-cycle growth engineering while leading a 4-developer engineering team.',
   verticals: [
     {
       number: '01',
