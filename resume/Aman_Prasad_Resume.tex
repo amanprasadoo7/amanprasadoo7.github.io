@@ -1,5 +1,6 @@
 %-------------------------
 % Aman Prasad - Resume (2-Page ATS-Friendly LaTeX)
+% Target: Senior Backend & Applied AI Engineer (Python, FastAPI, RAG, LLMs)
 % Compiles cleanly with pdfLaTeX on Overleaf or TeX Live
 %------------------------
 
@@ -12,7 +13,9 @@
 \usepackage[top=0.35in,bottom=0.32in,left=0.42in,right=0.42in]{geometry}
 \usepackage{titlesec}
 \usepackage{enumitem}
-\usepackage[hidelinks]{hyperref}
+\usepackage{xcolor}
+\definecolor{linkblue}{HTML}{1B4F72}
+\usepackage[colorlinks=true,urlcolor=linkblue,linkcolor=linkblue,pdfborder={0 0 0}]{hyperref}
 \usepackage{tabularx}
 
 \pagestyle{empty}
@@ -24,7 +27,7 @@
   {\bfseries\normalsize}
   {}{0em}{\MakeUppercase}
   [\titlerule\vspace{1.5pt}]
-\titlespacing*{\section}{0pt}{4pt}{1.5pt}
+\titlespacing*{\section}{0pt}{4.5pt}{1.5pt}
 
 % Custom helpers
 \newcommand{\resSubheading}[4]{
@@ -55,37 +58,42 @@
 %---------- HEADER ----------
 \vspace{-8pt}
 \begin{center}
-  {\LARGE \textbf{Aman Prasad}} \\[3pt]
+  {\LARGE \textbf{Aman Prasad}} \\[2pt]
+  {\small \textbf{Senior Backend \& Applied AI Engineer (Python, FastAPI, RAG, LLMs)} $|$ \textbf{Immediate Joiner}} \\[3pt]
   \small Gurugram, Haryana, India $|$ +91 88407 09472 $|$ \href{mailto:amanprasad5455@gmail.com}{amanprasad5455@gmail.com} \\
-  \href{https://linkedin.com/in/amanprasad}{linkedin.com/in/amanprasad} $|$ \href{https://github.com/amanprasadoo7}{github.com/amanprasadoo7} $|$ \href{https://amanprasadoo7.github.io}{amanprasadoo7.github.io}
+  \textbf{Portfolio \& Architecture Case Studies:} \href{https://amanprasadoo7.github.io}{\textbf{amanprasadoo7.github.io}} $|$ \href{https://linkedin.com/in/amanprasad}{linkedin.com/in/amanprasad} $|$ \href{https://github.com/amanprasadoo7}{github.com/amanprasadoo7}
 \end{center}
-\vspace{-8pt}
+\vspace{-6pt}
 
 %---------- PROFESSIONAL SUMMARY ----------
 \section{Professional Summary}
 \small
-Backend and AI solutions engineer with 5 years of experience operating in a forward-deployed capacity---translating ambiguous customer, operational, and regulatory requirements into production software, delivering end-to-end from discovery and data modeling to multi-system integrations and AI guardrails. Led a 4-developer engineering team and mentored 5--7 AI interns while shipping enterprise platforms including a multi-tenant HRMS, a permission-aware RAG platform, and real-time conversational AI assistants. Strong in relational schema design, REST/webhook and OAuth/SSO integrations, RBAC, PII redaction, and multi-provider LLM orchestration across PostgreSQL, MySQL, Redis, and vector stores, with working knowledge of Neo4j (Cypher). Founding Engineer (AI Solutions \& Full-Stack) at Trade Aura, shipping production GenAI, quant practice labs, 37-table CRM/finance automation, and WebGPU/WASM edge OCR systems end-to-end on TypeScript, Next.js, PostgreSQL (Neon), and Vercel AI SDK.
+Senior Backend and Applied AI Engineer with 5 years of production software engineering experience building scalable Python/FastAPI backends, permission-aware RAG platforms, real-time conversational AI, and multi-tenant PostgreSQL systems. Led a 4-developer engineering team and mentored 5--7 AI interns at Augurs Technologies before completing an independent end-to-end AI product build (Trade Aura, now handed off). Specializes in hybrid retrieval, LangGraph agents, multi-provider LLM routing, RBAC, and PII governance; architecture deep-dives and live systems published at \href{https://amanprasadoo7.github.io}{amanprasadoo7.github.io}.
 
 %---------- TECHNICAL SKILLS ----------
 \section{Technical Skills}
 \small
 \begin{itemize}[leftmargin=0pt,label={},itemsep=0.5pt,topsep=0.5pt]
-  \item \textbf{Languages:} Python, TypeScript, JavaScript, SQL, Bash
-  \item \textbf{Data \& Storage:} Graph Databases (Neo4j, Cypher), PostgreSQL (Neon), MySQL, MongoDB, Redis, DuckDB, S3/MinIO, Vector Databases (Qdrant, Milvus, ChromaDB)
-  \item \textbf{Backend \& APIs:} FastAPI, Node.js, Next.js API Routes, Webhooks, Pydantic, Django, REST \& WebSocket API design, async task queues, microservices
-  \item \textbf{Security \& Data Governance:} Role-based access control (RBAC), deny-by-default document-level access control, PII detection and redaction (Microsoft Presidio, client-side OCR/canvas redaction), OAuth/SSO
-  \item \textbf{GenAI \& Agentic Systems:} LangChain, LangGraph, Vercel AI SDK, multi-step tool-calling, agentic workflows, multi-provider LLM routing (Gemini, Groq, OpenRouter, Ollama, self-hosted), prompt versioning, LLM-as-a-judge, RAGAS evaluation
-  \item \textbf{RAG \& Retrieval:} End-to-end pipelines (ingestion, chunking, embedding, hybrid retrieval, RRF fusion, reranking), BGE-M3, Sentence-Transformers
-  \item \textbf{Edge / Document AI:} PaddleOCR (PP-OCRv6), ONNX Runtime Web (WebGPU/WASM SIMD), OpenCV.js, PDF.js, pdf-lib, pdfkit
-  \item \textbf{Speech \& Real-time:} Whisper STT, Edge TTS, VOICEVOX TTS, speech-to-speech pipelines, WebSocket streaming
-  \item \textbf{Infrastructure \& DevOps:} Docker (multi-stage builds), Linux, Git, CI/CD (GitHub Actions), Fly.io, Vercel, uptime monitoring
-  \item \textbf{Frontend:} React, Next.js (14/15), Tailwind CSS, Three.js, React Three Fiber, GSAP, Framer Motion
-  \item \textbf{Secondary:} PHP, Laravel
+  \item \textbf{Languages \& Backend:} Python, TypeScript, SQL, Bash, FastAPI, Node.js, SQLAlchemy, Alembic, Celery, Pydantic, REST \& WebSocket Streaming, React, Next.js (14/15)
+  \item \textbf{GenAI, RAG \& Agents:} LangGraph, LangChain, LlamaIndex, Vercel AI SDK, MCP, OpenAI API, Anthropic Claude, Gemini, Groq, Ollama, Hybrid Retrieval (BGE-M3 Dense + BM25, RRF, Reranking), LangSmith, Langfuse, RAGAS
+  \item \textbf{Databases \& Storage:} PostgreSQL (Neon, schema design), Qdrant, Milvus, ChromaDB, Redis, MySQL, MongoDB, AWS S3, MinIO, Vercel Blob
+  \item \textbf{Security \& AI Governance:} Deny-by-Default Document-Level RBAC, OAuth / SSO, PII Detection \& Redaction (Microsoft Presidio, local OCR/canvas redaction), Compliance Guardrails
+  \item \textbf{Edge AI \& Real-Time Speech:} ONNX Runtime Web (WebGPU/WASM SIMD), PaddleOCR (PP-OCRv6), OpenCV.js, PDF.js/\texttt{pdf-lib}, Whisper STT, Edge TTS, WebSocket Audio Streaming
+  \item \textbf{Cloud, DevOps \& Observability:} AWS (EC2, S3, SQS, SNS), Cloudflare (DNS, Tunnel, Turnstile), Nginx, Docker (multi-stage builds, Compose), Prometheus, Grafana, GitHub Actions CI/CD, Linux, Git, Vercel, Fly.io
 \end{itemize}
 
 %---------- PROFESSIONAL EXPERIENCE ----------
 \section{Professional Experience}
 \small
+
+\resSubheading{Trade Aura (Independent Product Build --- Handed Off)}{Lucknow, India}{Founding Engineer --- AI Solutions \& Full-Stack}{May 2026 -- Dec 2026}
+\textit{Independent end-to-end engineering engagement across \href{https://taura.fyi}{taura.fyi} and \href{https://tradeaurainstitute.com}{tradeaurainstitute.com}; architecture and operations fully handed off.}
+\begin{itemize}
+  \item \textbf{Multi-Provider AI Tutor \& Compliance Guardrails (\href{https://taura.fyi}{taura.fyi}):} Shipped a bilingual (EN/Hinglish) Socratic AI learning platform (Next.js 15, TypeScript, 49 API routes, 13 Neon PostgreSQL migrations, Vercel AI SDK) with encrypted runtime LLM key rotation, a quota-aware fallback router (Groq, Gemini, OpenRouter, Ollama) enforcing Postgres RPM/RPD/TPM cooldowns, a SEBI/FEMA streaming compliance fence, and automated IPO/corporate-actions workflows.
+  \item \textbf{Custom CRM, Admissions \& Finance Backend (\href{https://tradeaurainstitute.com}{tradeaurainstitute.com}):} Architected a 37-table PostgreSQL CRM and admissions platform (65 API routes, 3-role RBAC with Edge Web Crypto sessions, presigned Vercel Blob uploads) automating UTM/\texttt{fbclid} lead attribution, WhatsApp Cloud API workflows, EMI tracking, PDF receipts (\texttt{pdfkit}), and JSON audit logs.
+  \item \textbf{Edge Document OCR \& Local PII Redaction [\href{https://amanprasadoo7.github.io/blog/edge-document-ocr-web-workers/}{Case Study}]:} Engineered a zero-server Web Worker OCR pipeline (self-hosted PP-OCRv6 ONNX via WebGPU/WASM SIMD, OpenCV.js) achieving \textbf{100\% printed anchor recall} (vs.\ 50\% for Tesseract.js on rotated forms; \textbf{93.1\% vs.\ 42.0\%} confidence) and \textbf{15/15 (100\%)} exact receipt extraction with financial reconciliation, plus a \textbf{4$\times$} mobile fast-path, \textbf{$<$200 ms} micro-OCR, local PII redaction, and \textbf{3.8 MB $\rightarrow$ 135 kB (96\%)} JS bundle reduction.
+  \item \textbf{Multi-Agent Orchestration SEO (Agentic Workflow) [\href{https://amanprasadoo7.github.io/blog/autonomous-multi-agent-seo-geo-cro/}{Case Study}]:} Built a 5-stage Python \texttt{asyncio} agentic workflow coordinating \textbf{6 parallel specialist MCP agents}, a Unified Strategist, and SEBI/RBI/FEMA/VDA compliance-gated Draft Writers over live GSC/GA4/GBP telemetry, PostgreSQL CRM KPIs, and closed-loop experiment memory---shipping \textbf{25 prioritized production fixes} alongside \texttt{/admin/seo} persistence, \texttt{llms.txt}, and IndexNow.
+\end{itemize}
 
 \resSubheading{Augurs Technologies}{Lucknow, India}{Senior Software Engineer -- Python}{Dec 2023 -- May 2026}
 \begin{itemize}
@@ -94,68 +102,49 @@ Backend and AI solutions engineer with 5 years of experience operating in a forw
 
 \projHeading{Illizeo (Multi-Tenant HRMS) \& IllizeoAgent (In-House RAG Platform) [\href{https://illizeo.com/en/home/}{Live} $|$ \href{https://amanprasadoo7.github.io/blog/illizeo-agent-permission-aware-rag/}{Case Study}]}{Python, FastAPI, LangGraph, Qdrant, PostgreSQL, Redis, S3, BGE-M3, Docker}
 \begin{itemize}
-  \item Architected Illizeo, a multi-tenant HRMS with localized payroll, OAuth/SSO, role-based access control, and self-service migration workflows, enabling tenant onboarding with minimal engineering intervention.
-  \item Built IllizeoAgent, an in-house permission-aware RAG platform that enforces document-level RBAC before retrieval so unauthorized text never reaches the model.
-  \item Architected the multi-store backend, integrating relational (PostgreSQL), vector (Qdrant), object (S3), and cache/queue (Redis) layers with content hashing and idempotent re-ingestion.
-  \item Engineered the ingestion pipeline: a custom Markdown parser, a deny-by-default RBAC classifier, and a structure-aware parent/child chunker; validated on a $\sim$4M-word, 2,500-document corpus producing 38K deterministic chunks.
-  \item Implemented hybrid retrieval with BGE-M3 dense and sparse vectors, RRF fusion, Qdrant RBAC pre-filtering, crossencoder reranking, and parent-section expansion.
-  \item Implemented a LangGraph agent with query rewriting, multi-hop decomposition, citation verification, and abstention when evidence is insufficient.
-  \item Established evaluation, observability, and security gates (recall@10, faithfulness, citation validity, RBAC-leak and prompt-injection tests).
+  \item Architected Illizeo, a multi-tenant HRMS with localized payroll, OAuth/SSO, RBAC, and self-service migration workflows, enabling tenant onboarding with minimal engineering intervention.
+  \item Built IllizeoAgent, a deny-by-default permission-aware RAG platform enforcing document-level RBAC before retrieval so unauthorized text never reaches the LLM; integrated PostgreSQL, Qdrant, S3, and Redis with content hashing and idempotent re-ingestion.
+  \item Engineered the ingestion pipeline (custom Markdown parser, RBAC classifier, structure-aware parent/child chunker) and validated it on a \textbf{$\sim$4M-word, 2,500-document corpus producing 38K deterministic chunks}.
+  \item Implemented hybrid retrieval (BGE-M3 dense + sparse vectors, RRF fusion, Qdrant RBAC pre-filtering, cross-encoder reranking, parent-section expansion) and a LangGraph agent with query rewriting, multi-hop decomposition, citation verification, and abstention.
+  \item Established evaluation and security gates covering recall@10, faithfulness, citation validity, RBAC-leak, and prompt-injection tests.
 \end{itemize}
 
-\projHeading{NeleAI: Real-Time Conversational Insurance Assistant [\href{https://www.nele.ai/en}{Live}]}{Python, FastAPI, WebSockets, LLM tool-calling, hybrid retrieval, reranking}
+\projHeading{NeleAI: Real-Time Conversational Insurance Assistant [\href{https://www.nele.ai/en}{Live}]}{Python, FastAPI, WebSockets, LLM Tool-Calling, Hybrid RAG}
 \begin{itemize}
-  \item Built and shipped NeleAI, a real-time conversational insurance assistant, using FastAPI, WebSockets, LLM tool-calling, and asynchronous workflows to automate appointment scheduling and customer interactions.
-  \item Designed and implemented a RAG pipeline for insurance knowledge retrieval using structure-aware recursive chunking (600--900 tokens, 80--120 token overlap), dense + BM25 hybrid retrieval, metadata filtering, and reranking.
-  \item Built a RAG evaluation suite measuring Recall@5, nDCG@10, answer correctness, and faithfulness across representative insurance queries, enabling systematic comparison of retrieval and generation quality.
-  \item Reduced conversational response latency through token streaming, asynchronous tool execution, response caching, and lightweight model routing, improving responsiveness for real-time interactions.
+  \item Built and shipped a real-time conversational insurance assistant using FastAPI, WebSockets, LLM tool-calling, and asynchronous workflows to automate appointment scheduling and customer interactions.
+  \item Designed a hybrid RAG pipeline (structure-aware 600--900 token chunking with 80--120 overlap, dense + BM25 retrieval, metadata filtering, reranking) paired with a RAG evaluation suite measuring Recall@5, nDCG@10, correctness, and faithfulness.
+  \item Improved real-time responsiveness via token streaming, asynchronous tool execution, response caching, and lightweight model routing.
 \end{itemize}
 
-\projHeading{ShafcoLink: Sales-Insights Platform}{CSV ingestion, queryable dashboards}
+\projHeading{Cross-Project Security \& Infrastructure}{Microsoft Presidio, Docker}
 \begin{itemize}
-  \item Delivered ShafcoLink, a sales-insights platform that transforms CSV inventory exports into queryable dashboards, reducing repetitive reporting work for sales and operations workflows.
-\end{itemize}
-
-\projHeading{Cross-Project Engineering}{Microsoft Presidio, Docker}
-\begin{itemize}
-  \item Implemented Microsoft Presidio-based PII detection and redaction across GenAI request paths, covering sensitive entities (names, emails, phones, locations, dates, financial IDs, IP addresses) prior to model inference.
-  \item Standardized deployment across Dockerized services using multi-stage builds, slim runtime images, dependency isolation, and layer optimization to improve deployment consistency and runtime efficiency.
+  \item Implemented Microsoft Presidio PII detection and redaction across GenAI request paths (names, emails, phones, locations, dates, financial IDs, IP addresses) prior to model inference.
+  \item Standardized microservices deployment using Docker multi-stage builds, slim runtime images, dependency isolation, and layer caching.
 \end{itemize}
 
 \resSubheading{Kellton Tech Solutions Ltd.}{Gurugram, India}{Software Engineer}{Mar 2021 -- Dec 2022}
 \begin{itemize}
-  \item Delivered a government-sector HRMS for the Food Corporation of India [\href{https://www.hrmsfci.in/}{Live}] using React, Redux, MySQL, and server-side workflows, owning schema design, business logic, and responsive UI.
-  \item Modeled relational schemas with RBAC and integrated third-party REST APIs with secure request handling, validation, and error management for sensitive organizational data.
+  \item Delivered a government-sector HRMS for the Food Corporation of India [\href{https://www.hrmsfci.in/}{Live}] using React, Redux, MySQL, and server-side workflows, owning relational schema design, business logic, and responsive UI.
+  \item Modeled RBAC-enforced relational schemas and integrated third-party REST APIs with request validation and error handling for sensitive organizational data.
 \end{itemize}
 
-%---------- ENTREPRENEURIAL EXPERIENCE ----------
-\section{Entrepreneurial Experience}
+%---------- OPEN SOURCE PROJECTS & ARCHITECTURE WRITING ----------
+\section{Open Source Projects \& Technical Writing}
 \small
 
-\resSubheading{Trade Aura}{Lucknow, India}{Founding Engineer --- AI Solutions \& Full-Stack}{May 2026 -- Dec 2026}
-\textit{Owned end-to-end technical discovery, architecture, AI systems, quant practice tooling, internal CRM/operations, and growth engineering across taura.fyi and tradeaurainstitute.com.}
+\projHeading{Local AI Gateway (Backend + Next.js Frontend) [\href{https://github.com/amanprasadoo7/local-ai-gateway}{GitHub} $|$ \href{https://amanprasadoo7.github.io/blog/local-ai-gateway-semantic-routing/}{Case Study}]}{Python, FastAPI, Ollama, MongoDB, Next.js 14, TypeScript, Docker}
 \begin{itemize}
-  \item \textbf{AI Tutoring, Compliance Guardrails \& Quant Practice Suite (\href{https://taura.fyi}{taura.fyi}):} Built a bilingual (en/hinglish) AI trading tutor and learning platform using Next.js 15, TypeScript, PostgreSQL (Neon, 12 migrations), and Vercel AI SDK---implementing a quota-aware multi-provider fallback router (Groq, Gemini, OpenRouter, Ollama) with Postgres RPM/RPD/TPM cooldowns and a multi-layer SEBI/FEMA compliance fence (deterministic normalization, T1 LLM classification, streaming output scanning, and pedagogical reframing); shipped deterministic Quant Labs (Black-Scholes Options Lab, Indian statutory Risk Lab, Forex Position Sizing), Bar Replay with risk-gate enforcement, SM-2 Flashcards, an AI-audited Trading Journal, an IPO allotment Hub, and Forex Pulse, backed by GitHub Actions CI/CD.
-  \item \textbf{Custom CRM, Admissions \& Finance Automation (\href{https://tradeaurainstitute.com}{tradeaurainstitute.com}):} Architected an internal 37-table PostgreSQL CRM and admissions platform on Next.js 14 and Vercel Blob (presigned direct uploads)---integrating lead-funnel webhooks (first/latest-touch UTM and \texttt{fbclid} attribution), formula-safe Google Sheets sync, Meta WhatsApp Cloud API workflows, EMI installments and payment allocations, automated A4 PDF receipt generation (\texttt{pdfkit}), 3-role RBAC (\texttt{admin}, \texttt{counsellor}, \texttt{finance}), and JSON audit logging.
-  \item \textbf{Edge Document OCR, Scan Studio \& PII Redaction Pipeline [\href{https://amanprasadoo7.github.io/blog/edge-document-ocr-web-workers/}{Case Study}]:} Engineered a client-side Web Worker OCR workbench using self-hosted PP-OCRv6 ONNX models, ONNX Runtime Web (WebGPU/WASM SIMD), OpenCV.js, and PDF.js/\texttt{pdf-lib}---featuring 4-corner perspective warp, scan filters, zoomed-crop re-OCR, custom JSON schema extraction, local PII redaction (Aadhaar, PAN, phone, email, cards) on text and canvas PNGs, and automated fee-receipt reconciliation into CRM drafts.
-  \item \textbf{Technical SEO/GEO, 3D WebGL \& Growth Telemetry [\href{https://amanprasadoo7.github.io/blog/autonomous-multi-agent-seo-geo-cro/}{Case Study}]:} Shipped AI-crawler readiness (\texttt{llms.txt}, \texttt{llms-full.txt}, HTTP \texttt{Accept: text/markdown} content negotiation, IndexNow, dynamic sitemaps, and an \texttt{/admin/seo} telemetry dashboard), a dynamic festive campaign pricing/gamification engine, an 8-station 3D WebGL scroll experience (\texttt{/experience} on Three.js/R3F/GSAP with GPU-tiered quality budgets), and Vercel Analytics / Speed Insights telemetry.
-\end{itemize}
-
-%---------- OPEN SOURCE PROJECTS ----------
-\section{Open Source Projects}
-\small
-
-\projHeading{Local AI Gateway [\href{https://amanprasadoo7.github.io/blog/local-ai-gateway-semantic-routing/}{Case Study}]}{Next.js 14, React 18, TypeScript, Tailwind CSS, Radix UI, Vitest}
-\begin{itemize}
-  \item Built a responsive, real-time AI chat interface for an Ollama-powered gateway using Next.js, TypeScript, and SSE, featuring virtualized conversations, Markdown/code rendering, collapsible reasoning views, and image/PDF uploads.
-  \item Developed routing and usage observability with semantic model-routing indicators, token tracking, an interactive routing simulator, and live GPU VRAM telemetry.
-  \item Implemented model management with streaming download progress and configuration, plus validated Next.js API proxy routes with security headers; added accessible UI features and Docker support.
+  \item Built an OpenAI-compatible local inference gateway featuring two-phase semantic routing (\texttt{nomic-embed-text} cosine similarity + constrained JSON classifier fallback), vision routing, automatic LRU GPU VRAM eviction, and MongoDB session persistence.
+  \item Developed a streaming Next.js 14 SSE chat interface with virtualized conversations, collapsible reasoning views, semantic routing badges, an interactive routing simulator, live VRAM telemetry, and Docker deployment.
 \end{itemize}
 
 \projHeading{aman-llm: Multi-Provider AI CLI Assistant [\href{https://pypi.org/project/aman-llm/}{PyPI}]}{Python, Gemini, Ollama}
 \begin{itemize}
-  \item Built a Python CLI tool for AI-assisted file editing, shell command execution, and agent-based task delegation with live markdown streaming, using a custom multi-provider LLM abstraction layer instead of third-party wrapper dependencies.
+  \item Published a Python CLI assistant on PyPI for AI-assisted file editing, shell execution, and delegated sub-tasks with live markdown streaming via a custom zero-wrapper multi-provider LLM abstraction layer.
 \end{itemize}
+
+\vspace{2pt}
+\textbf{Published Architecture Deep-Dives (\href{https://amanprasadoo7.github.io/blog/}{amanprasadoo7.github.io/blog}):} Permission-Aware RAG (IllizeoAgent) $|$ WebGPU/WASM Edge OCR $|$ Multi-Agent Orchestration SEO $|$ Two-Phase Semantic LLM Routing.
 
 %---------- EDUCATION ----------
 \section{Education}
